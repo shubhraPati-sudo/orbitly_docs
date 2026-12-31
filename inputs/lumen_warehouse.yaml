@@ -1,0 +1,8 @@
+connector: lumen_warehouse
+display_name: Lumen Warehouse
+type: destination
+auth:
+  methods: [key_pair]
+load:
+  mode: merge
+  batch_size_mb: 100

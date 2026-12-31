@@ -1,0 +1,25 @@
+# Fictional connector. Use it for the format only; never copy its facts.
+connector: tidewater_desk
+display_name: Tidewater Desk
+type: source
+auth:
+  methods: [api_key]
+  api_key:
+    header: X-Tidewater-Token
+objects:
+  - name: requests
+    primary_key: request_id
+    replication: incremental
+    cursor_field: modified_at
+  - name: agents
+    primary_key: agent_id
+    replication: full_load
+deletes:
+  supported_objects: [requests]
+  method: soft_delete_flag
+sync:
+  default_frequency_minutes: 180
+  min_frequency_minutes: 45
+historical_sync:
+  default_days: 90
+  configurable: true

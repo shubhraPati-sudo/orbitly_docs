@@ -1,0 +1,2 @@
+- API keys are created under Profile > Access Keys. Any Tidewater Desk user can create one.
+- The key inherits the permissions of the user who creates it.
