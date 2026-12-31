@@ -2,7 +2,7 @@
 """Check a drafted Hevo Source page against the inputs it was drafted from.
 
 Usage:
-  validate_draft.py --check-input --config C.yaml
+  validate_draft.py --check-input --config C.yaml [--baseline OLD.yaml]
   validate_draft.py --config C.yaml [--notes N.md] --draft D.md [--publish]
 
 Exit codes: 0 = pass, 1 = the draft has errors, 2 = the input is unusable.
@@ -96,6 +96,35 @@ def frequency_conflict(config):
     sync = config.get("sync") or {}
     low, default = sync.get("min_frequency_minutes"), sync.get("default_frequency_minutes")
     return low is not None and default is not None and default < low
+
+
+def flatten(node, path=""):
+    """Map each setting to its value. Objects are keyed by name, not by position."""
+    if isinstance(node, dict):
+        out = {}
+        for key, value in node.items():
+            out.update(flatten(value, f"{path}.{key}" if path else str(key)))
+        return out
+    if isinstance(node, list) and node and all(isinstance(i, dict) and "name" in i for i in node):
+        out = {}
+        for item in node:
+            out[f"{path}.{item['name']}"] = "present"
+            rest = {k: v for k, v in item.items() if k != "name"}
+            out.update(flatten(rest, f"{path}.{item['name']}"))
+        return out
+    return {path: node}
+
+
+def compare(baseline, config):
+    """Return what changed since the baseline. An unexplained removal is a question."""
+    old, new = flatten(baseline), flatten(config)
+    changes = []
+    for path in old:
+        if path not in new:
+            changes.append(f"REMOVED  {path} (was {old[path]})")
+        elif old[path] != new[path]:
+            changes.append(f"CHANGED  {path}: {old[path]} -> {new[path]}")
+    return changes + [f"ADDED    {path} ({new[path]})" for path in new if path not in old]
 
 
 def scalars(node):
@@ -203,7 +232,7 @@ class Checker:
         targets += re.findall(r"(?:href|src)\s*=\s*[\"']([^\"']+)", self.text, re.I)
         targets += re.findall(r"(?:https?:)?//[^\s)>\"'\]]+", self.text)
         # Addresses written without a scheme, such as docs.hevodata.com/page.
-        targets += re.findall(r"(?<![\w/@.])(?:[a-z0-9-]+\.)+(?:com|io|net|org|dev|co)\b(?:/[^\s)>\]]*)?",
+        targets += re.findall(r"(?<![\w/.])(?:[a-z0-9-]+\.)+(?:com|io|net|org|dev|co|ai|app|cloud)\b(?:/[^\s)>\]]*)?",
                               self.text, re.I)
         for target in dict.fromkeys(t.rstrip(".,;:") for t in targets):
             if target.startswith("#"):
@@ -250,6 +279,11 @@ class Checker:
             for name in COMMON_OBJECTS:
                 if name not in self.objects and name not in self.notes and has_word(name, low):
                     self.error("objects", f"'{name}' is not an object in the input: \"{sentence}\"")
+            cursors = {o.get("cursor_field") for o in self.objects.values()}
+            for field in re.findall(r"(\w+) field", low):
+                if field in self.tokens and field not in cursors and re.search(
+                        r"\b(new|updated|incremental\w*)\b", low):
+                    self.error("objects", f"'{field}' is not a cursor field: \"{sentence}\"")
             incremental, full = "incremental" in low, "full load" in low
             if incremental == full or is_negated(sentence):
                 continue
@@ -265,9 +299,14 @@ class Checker:
             if not known(token):
                 self.error("settings", f"`{token}` is not in the input.")
         prose = plain(self.body)
-        for token in re.findall(r"\b\w*[a-z0-9]_\w+\b|\b__\w+\b", prose):
-            if not known(token):
+        for token in re.findall(r"\b\w*[a-z0-9]_\w+\b|\b__\w+\b|\b[a-z]+(?:\.[a-z]+){2,}\b", prose):
+            if not known(token) and not token.endswith(".com"):  # links() checks addresses
                 self.error("settings", f"'{token}' is not in the input.")
+        if re.search(r"\bAPI tokens?\b", prose, re.I) and "api token" not in self.notes.lower():
+            self.error("settings", "The input has an API key, not an API token.")
+        for plan in re.findall(r"\b([A-Z]\w+) plan\b", prose):
+            if not known(plan):
+                self.error("settings", f"The plan '{plan}' is not in the input.")
 
     def labels(self):
         """Bold text is a UI label, so it must come from the template or the inputs."""
@@ -281,46 +320,46 @@ class Checker:
                 self.error("labels", f"The navigation path '{path}' is not in the inputs.")
 
     def numbers(self):
-        config = {k: v for k, v in self.config.items()
-                  if not (k == "sync" and frequency_conflict(self.config))}
-        known = set(re.findall(r"\d+", " ".join(scalars(config)) + " " + self.notes))
-        sync = config.get("sync") or {}
-        durations = {int(v) for v in sync.values() if isinstance(v, int)}
-        days = (config.get("historical_sync") or {}).get("default_days")
-        if days:
-            durations.add(days * 1440)
+        """Each number must have the right value and the right unit for its setting."""
+        sync = {} if frequency_conflict(self.config) else self.config.get("sync") or {}
+        default, low = sync.get("default_frequency_minutes"), sync.get("min_frequency_minutes")
+        rate = (self.config.get("rate_limit") or {}).get("requests_per_minute")
+        days = (self.config.get("historical_sync") or {}).get("default_days")
+        history = {days * 1440} if days else set()
+        if days == 365:
+            history.add(TO_MINUTES["year"])
+        in_notes = set(re.findall(r"\d+", self.notes))
         unit = r"(minute|min|hour|hr|day|week|month|year)s?\b"
 
         text = plain(self.body).replace("-minute", " minute").replace("-day", " day")
         text = re.sub(r"(?<=\d),(?=\d{3})", "", text)
-        text = re.sub(r"^\s*\d+\.\s", "", text, flags=re.M)
+        text = re.sub(r"\b(?:an? |one )?(hundred|thousand)\b",
+                      lambda m: {"hundred": "100", "thousand": "1000"}[m[1].lower()], text, flags=re.I)
         text = re.sub(r"\b(" + "|".join(NUMBER_WORDS) + rf")\b(?=\s+{unit})",
                       lambda m: NUMBER_WORDS[m[1].lower()], text, flags=re.I)
-        for line in text.splitlines():
-            for match in re.finditer(r"(?<![\w.])\d+(?:\.\d+)?", line):
-                value, after = match[0], line[match.end():]
+        cells = [c for row in table_rows(text) for c in row]
+        for sentence in sentences(text) + cells:
+            words = sentence.lower()
+            for match in re.finditer(r"(?<![\w.])\d+(?:\.\d+)?", sentence):
+                value, after = match[0], sentence[match.end():]
                 duration = re.match(rf"\s*{unit}", after, re.I)
+                requests = re.match(r"\s+(?:API\s+)?(?:requests|calls)\b(?:\s+(?:per|an?|every)\s+(\w+))?",
+                                    after, re.I)
                 if duration:
-                    amount = float(value) * TO_MINUTES[duration[1].lower()]
-                    year = days == 365 and duration[1].lower() == "year" and value == "1"
-                    ok = year or amount in durations or (value in known and not durations)
+                    allowed = {default, low} | history
+                    if "default" in words and "minimum" not in words:
+                        allowed = {default} | history
+                    elif "minimum" in words and "default" not in words:
+                        allowed = {low}
+                    ok = float(value) * TO_MINUTES[duration[1].lower()] in allowed
+                elif requests:
+                    ok = rate is not None and float(value) == rate and requests[1] == "minute"
                 else:
-                    ok = value in known
-                if not ok:
-                    shown = value + (" " + duration[1] if duration else "")
-                    self.error("values", f"'{shown}' is not in the input: \"{line.strip()}\"")
+                    ok = False
+                if not ok and value not in in_notes:
+                    shown = value + (duration or requests or [""])[0]
+                    self.error("values", f"'{shown}' does not match the input: \"{sentence}\"")
 
-        # A real value in the wrong place, such as a swapped default and minimum.
-        def expect(label, value, pattern):
-            for found in re.finditer(pattern, text, re.I):
-                amount = float(found[1]) * (TO_MINUTES[found[2].lower()] if found.lastindex > 1 else 1)
-                if value is not None and amount != value:
-                    self.error("values", f"{label} must be {value}: \"{found[0].strip()}\"")
-        freq = r"frequency[^.\n|]*?(\d+(?:\.\d+)?)\s*" + unit
-        expect("The minimum frequency (minutes)", sync.get("min_frequency_minutes"), "minimum[^.\n|]*?" + freq)
-        expect("The default frequency (minutes)", sync.get("default_frequency_minutes"), "default[^.\n|]*?" + freq)
-        expect("The rate limit", (config.get("rate_limit") or {}).get("requests_per_minute"),
-               r"(\d+)\s+(?:API\s+)?(?:requests|calls)\s+(?:per|a)\s+minute")
         rows = table_rows(section(self.text, "Data Replication"))
         if len(rows) > 1:
             cells = dict(zip([h.lower() for h in rows[0]], rows[1]))
@@ -362,7 +401,7 @@ class Checker:
                     if name not in supported and has_word(name, low):
                         self.error("behavior", f"Deletes are not supported for '{name}': \"{sentence}\"")
             if rate_limit.get("on_limit") == "backoff_and_retry" and not negated and re.search(
-                    r"(limit|exceed).*\bfails?\b", low):
+                    r"(limit|exceed).*\b(fails?|stops?)\b", low):
                 self.error("behavior", f"Hevo backs off and retries at the limit: \"{sentence}\"")
             if re.search(r"\bany plan\b", low) and plan:
                 self.error("behavior", f"API key authentication requires the {plan} plan: \"{sentence}\"")
@@ -396,6 +435,7 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--notes")
     parser.add_argument("--draft")
+    parser.add_argument("--baseline", help="the previous configuration of the same connector")
     parser.add_argument("--check-input", action="store_true", help="check only the configuration")
     parser.add_argument("--publish", action="store_true", help="also reject open questions and TBC values")
     args = parser.parse_args()
@@ -404,6 +444,9 @@ def main():
 
     try:
         config = load_config(args.config)
+        baseline = load_config(args.baseline) if args.baseline else None
+        if baseline and baseline["connector"] != config["connector"]:
+            raise InputError("--baseline is for a different connector.")
         notes = Path(args.notes).read_text(encoding="utf-8") if args.notes else ""
         draft = Path(args.draft).read_text(encoding="utf-8") if args.draft else ""
     except (InputError, OSError) as err:
@@ -413,8 +456,11 @@ def main():
     gaps = find_gaps(config, Path(args.config).read_text(encoding="utf-8"))
     for gap in gaps:
         print(f"GAP    {gap}")
+    changes = compare(baseline, config) if baseline else []
+    for change in changes:
+        print(change)
     if args.check_input:
-        print(f"INPUT OK: {len(gaps)} gap(s) to raise with engineering.")
+        print(f"INPUT OK: {len(gaps)} gap(s) and {len(changes)} change(s) to raise with engineering.")
         return 0
 
     errors = Checker(config, notes, draft).run(args.publish)

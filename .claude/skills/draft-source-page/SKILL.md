@@ -11,6 +11,7 @@ Turn a connector configuration into a draft Source page in which every fact come
 
 - **Configuration** (required): a YAML file with `type: source`.
 - **Engineering notes** (optional): a Markdown or text file, such as a ticket export.
+- **Baseline** (optional): the previous configuration of the same connector. If the writer does not give one, look for another YAML file in the same folder with the same `connector` value.
 - **Output directory** (optional): the default is `drafts/<connector>/`.
 
 Paths such as `scripts/` below are relative to this skill's folder.
@@ -21,10 +22,12 @@ Paths such as `scripts/` below are relative to this skill's folder.
 
 Run:
 
-    python3 scripts/validate_draft.py --check-input --config <config>
+    python3 scripts/validate_draft.py --check-input --config <config> [--baseline <previous-config>]
 
 - **Exit code 2**: the input cannot produce a Source page, for example because it is a Destination. Stop. Do not write a page. Tell the writer why, and quote the script's message.
-- **Exit code 0**: continue. Turn every `GAP` line into a question for engineering.
+- **Exit code 0**: continue. Turn every `GAP` line into a question for engineering. With a baseline, also ask whether each `REMOVED` or `CHANGED` setting is intentional. Group related lines, for example one question for each removed object.
+
+Use the baseline only to ask questions. Never copy a value from it into the page, and never describe a removed object or setting on the page.
 
 ### 2. Read the sources
 
@@ -36,7 +39,7 @@ Run:
 
 Write `<output>/<connector-with-hyphens>.md` from the template.
 
-- Use only facts from the configuration and the notes. Do not use general knowledge of the product, another connector's page, or any other configuration file.
+- Use only facts from the configuration and the notes. Do not use general knowledge of the product, another connector's page, the baseline, or any other configuration file.
 - Fill or delete every `{{placeholder}}` and every `IF` block. Leave no template comments.
 - Keep the standard Hevo UI steps in the template as they are. Do not invent connector-specific field names or buttons.
 - Treat a commented-out setting as absent, and ask about it.
@@ -48,7 +51,9 @@ Write `<output>/<connector-with-hyphens>.md` from the template.
 
 ### 4. List the questions
 
-Write `<output>/questions.md`: a numbered list, most serious first. For each question, give the gap or conflict, where it is in the input, and how it affects the page.
+Write `<output>/questions.md`: a numbered list, most serious first. For each question, give the gap or conflict, where it is in the input, how it affects the page, and **Blocks publishing: Yes** or **No**.
+
+A question blocks publishing if the page could be wrong, or a reader could not finish the setup, without the answer. Every blocking question must have an `ENG-QUESTION` comment in the page, so that `--publish` fails until it is resolved. Questions about removed objects or settings always block publishing.
 
 ### 5. Validate
 

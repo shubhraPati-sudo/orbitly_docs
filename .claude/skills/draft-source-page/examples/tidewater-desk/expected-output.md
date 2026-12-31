@@ -31,6 +31,7 @@ Perform the following steps to configure Tidewater Desk as the Source in your Pi
 5. On the **Configure your Tidewater Desk Source** page, specify the following:
    - **Pipeline Name**: A unique name for the Pipeline.
    - The API key that you created.
+     <!-- ENG-QUESTION: What is the label of this field? -->
    - **Historical Sync Duration**: The duration for which you want to ingest existing data from the Source. Default duration: 90 days.
      <!-- ENG-QUESTION: Can this value be changed after the Pipeline is created? -->
 6. Click **Test & Continue**.
