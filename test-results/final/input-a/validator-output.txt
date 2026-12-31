@@ -1,0 +1,10 @@
+$ validate_draft.py --config inputs/orbitly_crm.yaml --draft test-results/final/input-a/orbitly-crm.md
+PASS (draft mode): 0 error(s), 0 input gap(s).
+exit code: 0
+
+$ validate_draft.py --config inputs/orbitly_crm.yaml --draft test-results/final/input-a/orbitly-crm.md --publish
+ERROR  [publish] 8 ENG-QUESTION comment(s) are still open.
+ERROR  [publish] The page still has TBC values.
+FAIL (publish mode): 2 error(s), 0 input gap(s).
+exit code: 1
+

@@ -1,0 +1,24 @@
+$ validate_draft.py --config inputs/orbitly_crm_revised.yaml --draft test-results/before-fix/input-b/orbitly-crm.md
+GAP    auth.methods lists 'api_key', but there is no auth.api_key block.
+GAP    objects.contacts is incremental but has no cursor_field.
+GAP    objects.deals has no primary_key.
+GAP    deletes is missing.
+GAP    rate_limit is commented out.
+GAP    historical_sync is missing.
+GAP    sync.default_frequency_minutes (15) is lower than sync.min_frequency_minutes (30). Publish neither value until this is resolved.
+PASS (draft mode): 0 error(s), 7 input gap(s).
+exit code: 0
+
+$ validate_draft.py --config inputs/orbitly_crm_revised.yaml --draft test-results/before-fix/input-b/orbitly-crm.md --publish
+GAP    auth.methods lists 'api_key', but there is no auth.api_key block.
+GAP    objects.contacts is incremental but has no cursor_field.
+GAP    objects.deals has no primary_key.
+GAP    deletes is missing.
+GAP    rate_limit is commented out.
+GAP    historical_sync is missing.
+GAP    sync.default_frequency_minutes (15) is lower than sync.min_frequency_minutes (30). Publish neither value until this is resolved.
+ERROR  [publish] 11 ENG-QUESTION comment(s) are still open.
+ERROR  [publish] The page still has TBC values.
+FAIL (publish mode): 2 error(s), 7 input gap(s).
+exit code: 1
+

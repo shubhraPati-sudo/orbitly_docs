@@ -1,0 +1,22 @@
+$ validate_draft.py --config inputs/orbitly_crm.yaml --notes inputs/orbitly_ticket_notes.md --draft inputs/orbitly_ai_draft.md
+ERROR  [sections] Missing section '## Configuring Orbitly CRM as a Source'.
+ERROR  [sections] Missing section '## Data Replication'.
+ERROR  [sections] Missing section '## Data Model'.
+ERROR  [sections] Missing section '## Source Considerations'.
+ERROR  [sections] Missing section '## Revision History'.
+ERROR  [links] 'docs.hevodata.com/sources/crm/orbitly-troubleshooting' is not in verified-links.txt. Confirm that the page exists.
+ERROR  [objects] The Data Model section has no object table.
+ERROR  [objects] 'activities' is full_load in the input: "Hevo replicates the contacts, deals, activities, and users objects incrementally, using the updated_at field."
+ERROR  [objects] 'users' is full_load in the input: "Hevo replicates the contacts, deals, activities, and users objects incrementally, using the updated_at field."
+ERROR  [settings] The input has an API key, not an API token.
+ERROR  [labels] The navigation path 'Settings > Developer > Tokens' is not in the inputs.
+ERROR  [values] '15 minutes' does not match the input: "The minimum frequency is 15 minutes."
+ERROR  [values] '1000 API requests per minute' does not match the input: "Orbitly CRM allows up to 1000 API requests per minute."
+ERROR  [behavior] API key authentication requires the Enterprise plan: "An Orbitly CRM account on any plan."
+ERROR  [behavior] Deleted rows are flagged, not removed: "When you delete a record in Orbitly CRM, Hevo deletes it from your Destination."
+ERROR  [behavior] Not every object supports deletes or behaves the same: "This applies to all objects."
+ERROR  [behavior] Hevo backs off and retries at the limit: "If the limit is exceeded, the Pipeline fails."
+ERROR  [settings] Prerequisites does not mention the Enterprise plan (auth.api_key.requires_plan).
+ERROR  [duplicates] Repeated sentence: "Hevo replicates the contacts, deals, activities, and users objects incrementally, using the updated_at field."
+FAIL (draft mode): 19 error(s), 0 input gap(s).
+exit code: 1
