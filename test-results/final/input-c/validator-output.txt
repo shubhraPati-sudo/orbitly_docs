@@ -1,0 +1,4 @@
+$ validate_draft.py --config inputs/lumen_warehouse.yaml --check-input
+INPUT REJECTED: 'type' is 'destination', not 'source'. This skill drafts Source pages only.
+exit code: 2
+

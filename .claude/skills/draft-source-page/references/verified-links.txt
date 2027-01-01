@@ -1,0 +1,10 @@
+# Pages (and anchors) confirmed to exist on docs.hevodata.com. Last checked: 2026-12-31.
+# The validator rejects any link that is not listed here. Open a page before you add it.
+https://docs.hevodata.com/getting-started/familiarizing-with-the-ui/navigation-bar/
+https://docs.hevodata.com/pipelines/familiarizing-with-the-pipelines-ui/#pipelines-list-view
+https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator
+https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#collaborator
+https://docs.hevodata.com/data-ingestion/ingestion-and-loading-frequency/#ingestion-frequency
+https://docs.hevodata.com/data-ingestion/types-of-data-synchronization/#historical-data
+https://docs.hevodata.com/data-ingestion/types-of-data-synchronization/#incremental-data
+https://docs.hevodata.com/destinations/

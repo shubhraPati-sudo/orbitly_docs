@@ -1,0 +1,38 @@
+connector: orbitly_crm
+display_name: Orbitly CRM
+type: source
+auth:
+  methods: [oauth2, api_key]
+  oauth2:
+    scopes: [crm.objects.read, crm.schemas.read]
+  api_key:
+    header: X-Orbitly-Key
+    requires_plan: Enterprise
+objects:
+  - name: contacts
+    primary_key: id
+    replication: incremental
+    cursor_field: updated_at
+  - name: deals
+    primary_key: id
+    replication: incremental
+    cursor_field: updated_at
+  - name: activities
+    primary_key: id
+    replication: full_load
+  - name: users
+    primary_key: id
+    replication: full_load
+deletes:
+  supported_objects: [contacts, deals]
+  method: soft_delete_flag
+  # Deleted rows stay in the Destination and are flagged as deleted.
+rate_limit:
+  requests_per_minute: 100
+  on_limit: backoff_and_retry
+sync:
+  default_frequency_minutes: 60
+  min_frequency_minutes: 30
+historical_sync:
+  default_days: 365
+  configurable: true

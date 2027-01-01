@@ -1,0 +1,64 @@
+$ validate_draft.py --config inputs/orbitly_crm_revised.yaml --baseline inputs/orbitly_crm.yaml --draft test-results/final/input-b/orbitly-crm.md --questions test-results/final/input-b/questions.md
+GAP    auth.methods lists 'api_key', but there is no auth.api_key block.
+GAP    objects.contacts is incremental but has no cursor_field.
+GAP    objects.deals has no primary_key.
+GAP    deletes is missing.
+GAP    rate_limit is commented out.
+GAP    historical_sync is missing.
+GAP    The release stage is not stated. Ask whether the connector is GA, beta, or Early Access, and whether it needs additional prerequisites.
+GAP    sync.default_frequency_minutes (15) is lower than sync.min_frequency_minutes (30). Publish neither value until this is resolved.
+CHANGED  auth.oauth2.scopes: ['crm.objects.read', 'crm.schemas.read'] -> ['crm.objects.read']
+REMOVED  auth.api_key.header (was X-Orbitly-Key)
+REMOVED  auth.api_key.requires_plan (was Enterprise)
+REMOVED  objects.contacts.cursor_field (was updated_at)
+REMOVED  objects.deals.primary_key (was id)
+REMOVED  objects.activities (was present)
+REMOVED  objects.activities.primary_key (was id)
+REMOVED  objects.activities.replication (was full_load)
+REMOVED  objects.users (was present)
+REMOVED  objects.users.primary_key (was id)
+REMOVED  objects.users.replication (was full_load)
+REMOVED  deletes.supported_objects (was ['contacts', 'deals'])
+REMOVED  deletes.method (was soft_delete_flag)
+REMOVED  rate_limit.requests_per_minute (was 100)
+REMOVED  rate_limit.on_limit (was backoff_and_retry)
+CHANGED  sync.default_frequency_minutes: 60 -> 15
+REMOVED  historical_sync.default_days (was 365)
+REMOVED  historical_sync.configurable (was True)
+PASS (draft mode): 0 error(s), 8 input gap(s).
+exit code: 0
+
+$ validate_draft.py --config inputs/orbitly_crm_revised.yaml --baseline inputs/orbitly_crm.yaml --draft test-results/final/input-b/orbitly-crm.md --questions test-results/final/input-b/questions.md --publish
+GAP    auth.methods lists 'api_key', but there is no auth.api_key block.
+GAP    objects.contacts is incremental but has no cursor_field.
+GAP    objects.deals has no primary_key.
+GAP    deletes is missing.
+GAP    rate_limit is commented out.
+GAP    historical_sync is missing.
+GAP    The release stage is not stated. Ask whether the connector is GA, beta, or Early Access, and whether it needs additional prerequisites.
+GAP    sync.default_frequency_minutes (15) is lower than sync.min_frequency_minutes (30). Publish neither value until this is resolved.
+CHANGED  auth.oauth2.scopes: ['crm.objects.read', 'crm.schemas.read'] -> ['crm.objects.read']
+REMOVED  auth.api_key.header (was X-Orbitly-Key)
+REMOVED  auth.api_key.requires_plan (was Enterprise)
+REMOVED  objects.contacts.cursor_field (was updated_at)
+REMOVED  objects.deals.primary_key (was id)
+REMOVED  objects.activities (was present)
+REMOVED  objects.activities.primary_key (was id)
+REMOVED  objects.activities.replication (was full_load)
+REMOVED  objects.users (was present)
+REMOVED  objects.users.primary_key (was id)
+REMOVED  objects.users.replication (was full_load)
+REMOVED  deletes.supported_objects (was ['contacts', 'deals'])
+REMOVED  deletes.method (was soft_delete_flag)
+REMOVED  rate_limit.requests_per_minute (was 100)
+REMOVED  rate_limit.on_limit (was backoff_and_retry)
+CHANGED  sync.default_frequency_minutes: 60 -> 15
+REMOVED  historical_sync.default_days (was 365)
+REMOVED  historical_sync.configurable (was True)
+ERROR  [publish] Blocking questions are still open: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14.
+ERROR  [publish] 8 input gap(s) are unresolved. Add the facts to the configuration or the notes.
+ERROR  [publish] 18 ENG-QUESTION comment(s) are still open.
+ERROR  [publish] The page still has TBC values.
+FAIL (publish mode): 4 error(s), 8 input gap(s).
+exit code: 1
+
