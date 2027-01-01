@@ -19,6 +19,7 @@ This document records how the skill and the Orbitly CRM page developed through s
 | 4 | Required a stricter publish check | Check now depends on recorded answers |
 | 5 | Requested an assessment against the assignment brief, and prioritized the corrections | Actual outputs added to the report; unsupported FAQ text removed |
 | 6 | Requested keyword metadata | 25 search terms added to the page |
+| 7 | Requested an accordion layout for the FAQs | All 12 FAQs converted to expandable sections |
 
 ## Iteration 1: Drafting requirements
 
@@ -94,6 +95,14 @@ This document records how the skill and the Orbitly CRM page developed through s
 **Commit:** [`a4dd3a3`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/a4dd3a3f7cc00377df619bdefe68a2cd9e86e14e)
 
 **Details:** [Content review log](content-review-log.md), comment 4
+
+## Iteration 7: FAQ accordion
+
+**Direction:** The reviewer requested an accordion layout for the FAQs.
+
+**Changes:** Each of the 12 questions is an expandable section, and the answer is collapsed by default. The three topic headings remain visible, and the answers are unchanged.
+
+**Details:** [Content review log](content-review-log.md), comment 7
 
 ## Current status
 

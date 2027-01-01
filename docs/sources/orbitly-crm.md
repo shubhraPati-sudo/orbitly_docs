@@ -127,59 +127,97 @@ The following table lists the Orbitly CRM objects that Hevo replicates. A hyphen
 
 ## Frequently Asked Questions
 
+Select a question to view the answer.
+
 ### Setup and Authentication
 
-#### Which authentication method can I use to connect Orbitly CRM to Hevo?
+<details>
+<summary><strong>Which authentication method can I use to connect Orbitly CRM to Hevo?</strong></summary>
 
 You can use OAuth or an API key. API key authentication requires the Orbitly CRM Enterprise plan. Both methods require an Orbitly account admin: the admin either authorizes Hevo using OAuth or creates the API key.
 
-#### Why am I unable to create an Orbitly CRM API key?
+</details>
+
+<details>
+<summary><strong>Why am I unable to create an Orbitly CRM API key?</strong></summary>
 
 API key creation is restricted to Orbitly account admins. Ask an Orbitly account admin to complete the steps in [Creating an API Key](#creating-an-api-key).
 
-#### Can I view the Orbitly CRM API key again after creating the key?
+</details>
+
+<details>
+<summary><strong>Can I view the Orbitly CRM API key again after creating the key?</strong></summary>
 
 Orbitly CRM shows the API key only once, at the time of creation. Copy and save the API key during creation.
 
+</details>
+
 ### Data Replication and Sync Frequency
 
-#### Which Orbitly CRM objects can I replicate using Hevo?
+<details>
+<summary><strong>Which Orbitly CRM objects can I replicate using Hevo?</strong></summary>
 
 You can replicate the `contacts`, `deals`, `activities`, and `users` objects. For the replication mode and primary key of each object, read [Data Model](#data-model).
 
-#### What is the default ingestion frequency for Orbitly CRM?
+</details>
+
+<details>
+<summary><strong>What is the default ingestion frequency for Orbitly CRM?</strong></summary>
 
 Hevo ingests Orbitly CRM data every 60 minutes by default. To select a different ingestion frequency, read [Changing the Default Ingestion Frequency](https://docs.hevodata.com/pipelines/working-with-pipelines/scheduling-a-pipeline/#changing-the-default-ingestion-frequency).
 
-#### Can I set an ingestion frequency shorter than 30 minutes for Orbitly CRM?
+</details>
+
+<details>
+<summary><strong>Can I set an ingestion frequency shorter than 30 minutes for Orbitly CRM?</strong></summary>
 
 The shortest ingestion frequency that you can set for the Orbitly CRM Source is 30 minutes.
 
-#### How much historical data does Hevo ingest from Orbitly CRM?
+</details>
+
+<details>
+<summary><strong>How much historical data does Hevo ingest from Orbitly CRM?</strong></summary>
 
 Hevo ingests 365 days of historical data by default. To ingest historical data for a different duration, specify the **Historical Sync Duration** while configuring the Source.
 
-#### Why does Hevo use Full Load for the activities object?
+</details>
+
+<details>
+<summary><strong>Why does Hevo use Full Load for the activities object?</strong></summary>
 
 Hevo uses the `updated_at` field to ingest `contacts` and `deals` incrementally. The Orbitly API does not return an `updated_at` value for activities, so Hevo uses Full Load for the `activities` object.
 
+</details>
+
 ### Troubleshooting
 
-#### Why do deleted contacts and deals still appear in the Destination?
+<details>
+<summary><strong>Why do deleted contacts and deals still appear in the Destination?</strong></summary>
 
 Hevo retains deleted contacts and deals in the Destination, and flags the corresponding rows as deleted.
 
-#### Why are deleted activities and users not flagged in the Destination?
+</details>
+
+<details>
+<summary><strong>Why are deleted activities and users not flagged in the Destination?</strong></summary>
 
 Hevo supports flagging deleted records only for the `contacts` and `deals` objects. For more information, read [Limitations](#limitations).
 
-#### What happens when Hevo reaches the Orbitly CRM API rate limit?
+</details>
+
+<details>
+<summary><strong>What happens when Hevo reaches the Orbitly CRM API rate limit?</strong></summary>
 
 At the limit of 100 API requests per minute, Hevo backs off and retries the requests. To reduce the number of API requests, read [Best Practices to Avoid Reaching Source API Rate Limits](https://docs.hevodata.com/data-ingestion/best-practices-to-avoid-reaching-rate-limits-for-saas-sources/).
 
-#### Whom can I contact if I need help with the Orbitly CRM Source?
+</details>
+
+<details>
+<summary><strong>Whom can I contact if I need help with the Orbitly CRM Source?</strong></summary>
 
 Contact [Hevo Support](https://docs.hevodata.com/introduction/support/).
+
+</details>
 
 ## Revision History
 
