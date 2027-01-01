@@ -9,6 +9,17 @@
 5. **Is this connector GA, in beta, or in Early Access, and does it need any additional prerequisites?** Neither input gives a release stage. The page makes no statement about it. If the connector is not GA, the page needs a note, and Prerequisites may be incomplete. **Blocks publishing: Yes**
 6. **Are the standard Hevo steps correct for this connector?** They come from the template. See "Statements to confirm". **Blocks publishing: Yes**
 
+## Status
+
+| ID | Question | Blocks publishing | Status | Answer and source |
+| --- | --- | --- | --- | --- |
+| Q1 | API rate limit, and behavior at the limit | Yes | Open | - |
+| Q2 | Name of the column that flags deleted rows | Yes | Open | - |
+| Q3 | Whether the historical sync duration can be changed later | Yes | Open | - |
+| Q4 | Label of the API key field | Yes | Open | - |
+| Q5 | Release stage, and additional prerequisites | Yes | Open | - |
+| Q6 | Whether the standard Hevo steps are correct | Yes | Open | - |
+
 ## Discrepancies
 
 None found.

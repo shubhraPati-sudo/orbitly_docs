@@ -10,7 +10,7 @@ You can authenticate your Tidewater Desk account with Hevo using an API key.
 - An API key is available to authenticate Hevo on your Tidewater Desk account.
 - You are assigned the [Team Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator), [Team Collaborator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#collaborator), or [Pipeline Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator) role in Hevo to create the Pipeline.
 
-<!-- ENG-QUESTION: Is this connector GA, in beta, or in Early Access? Does it need any additional prerequisites? -->
+<!-- ENG-QUESTION Q5: Is this connector GA, in beta, or in Early Access? Does it need any additional prerequisites? -->
 
 ## Creating an API Key
 
@@ -33,13 +33,13 @@ Perform the following steps to configure Tidewater Desk as the Source in your Pi
 5. On the **Configure your Tidewater Desk Source** page, specify the following:
    - **Pipeline Name**: A unique name for the Pipeline.
    - The API key that you created.
-     <!-- ENG-QUESTION: What is the label of this field? -->
+     <!-- ENG-QUESTION Q4: What is the label of this field? -->
    - **Historical Sync Duration**: The duration for which you want to ingest existing data from the Source. Default duration: 90 days.
-     <!-- ENG-QUESTION: Can this value be changed after the Pipeline is created? -->
+     <!-- ENG-QUESTION Q3: Can this value be changed after the Pipeline is created? -->
 6. Click **Test & Continue**.
 7. Proceed to configuring the data ingestion and setting up the Destination.
 
-<!-- ENG-QUESTION: Are these standard Hevo steps, page names, and buttons correct for this connector? -->
+<!-- ENG-QUESTION Q6: Are these standard Hevo steps, page names, and buttons correct for this connector? -->
 
 ## Data Replication
 
@@ -54,7 +54,7 @@ Perform the following steps to configure Tidewater Desk as the Source in your Pi
 ### Deleted Records
 
 When you delete a record from the `requests` object in Tidewater Desk, Hevo retains the row in the Destination and flags it as deleted.
-<!-- ENG-QUESTION: What is the name of the column that flags deleted rows? -->
+<!-- ENG-QUESTION Q2: What is the name of the column that flags deleted rows? -->
 
 ## Data Model
 
@@ -67,7 +67,7 @@ The following is the list of tables (objects) that are created at the Destinatio
 
 ## Source Considerations
 
-<!-- ENG-QUESTION: rate_limit is missing. What is the limit, and what does Hevo do when it is reached? -->
+<!-- ENG-QUESTION Q1: rate_limit is missing. What is the limit, and what does Hevo do when it is reached? -->
 
 ## Limitations
 

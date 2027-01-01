@@ -76,6 +76,41 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(check(PAGE, publish=True), {"publish"})
 
 
+class QuestionTests(unittest.TestCase):
+    """A page must not pass the publish check because someone removed a question."""
+    QUESTIONS = (EXAMPLE / "expected-questions.md").read_text(encoding="utf-8")
+    ANSWERED = QUESTIONS.replace("| Open | - |", "| Answered | Confirmed in ticket 12. |")
+    CLEAN = v.strip_comments(PAGE).replace("TBC", "Jan-01-2030")
+
+    def run_check(self, page, questions, publish=True, gaps=()):
+        return v.Checker(CONFIG, NOTES, page).run(publish, questions, gaps)
+
+    def test_example_register_agrees_with_page(self):
+        self.assertEqual(self.run_check(PAGE, self.QUESTIONS, publish=False), [])
+
+    def test_deleting_the_comments_does_not_pass(self):
+        errors = self.run_check(self.CLEAN, self.QUESTIONS)
+        self.assertEqual({n for n, _ in errors}, {"questions", "publish"})
+        self.assertEqual({n for n, _ in self.run_check(self.CLEAN, self.QUESTIONS, publish=False)}, {"questions"})
+
+    def test_deleting_the_question_does_not_pass(self):
+        questions = self.QUESTIONS.replace("| Q2 | Name of the column that flags deleted rows | Yes | Open | - |\n", "")
+        self.assertTrue(any("Q2" in m for _, m in self.run_check(PAGE, questions, publish=False)))
+
+    def test_publish_needs_the_questions_file(self):
+        self.assertTrue(any("--questions" in m for _, m in self.run_check(self.CLEAN, None)))
+
+    def test_answered_without_an_answer_does_not_pass(self):
+        questions = self.QUESTIONS.replace("| Open | - |", "| Answered | - |")
+        self.assertIn("questions", {n for n, _ in self.run_check(self.CLEAN, questions)})
+
+    def test_input_gaps_do_not_pass(self):
+        self.assertTrue(any("gap" in m for _, m in self.run_check(self.CLEAN, self.ANSWERED, gaps=["x"])))
+
+    def test_answered_page_passes(self):
+        self.assertEqual(self.run_check(self.CLEAN, self.ANSWERED), [])
+
+
 class InputTests(unittest.TestCase):
     def test_release_stage_gap(self):
         def asked(notes):

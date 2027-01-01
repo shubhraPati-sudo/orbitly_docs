@@ -1,12 +1,14 @@
-$ validate_draft.py --config inputs/orbitly_crm.yaml --notes inputs/orbitly_ticket_notes.md --draft test-results/final/input-a-with-notes/orbitly-crm.md
+$ validate_draft.py --config inputs/orbitly_crm.yaml --notes inputs/orbitly_ticket_notes.md --draft test-results/final/input-a-with-notes/orbitly-crm.md --questions test-results/final/input-a-with-notes/questions.md
 GAP    The release stage is not stated. Ask whether the connector is GA, beta, or Early Access, and whether it needs additional prerequisites.
 PASS (draft mode): 0 error(s), 1 input gap(s).
 exit code: 0
 
-$ validate_draft.py --config inputs/orbitly_crm.yaml --notes inputs/orbitly_ticket_notes.md --draft test-results/final/input-a-with-notes/orbitly-crm.md --publish
+$ validate_draft.py --config inputs/orbitly_crm.yaml --notes inputs/orbitly_ticket_notes.md --draft test-results/final/input-a-with-notes/orbitly-crm.md --questions test-results/final/input-a-with-notes/questions.md --publish
 GAP    The release stage is not stated. Ask whether the connector is GA, beta, or Early Access, and whether it needs additional prerequisites.
-ERROR  [publish] 8 ENG-QUESTION comment(s) are still open.
+ERROR  [publish] Blocking questions are still open: Q1, Q2, Q3, Q4, Q5, Q6.
+ERROR  [publish] 1 input gap(s) are unresolved. Add the facts to the configuration or the notes.
+ERROR  [publish] 9 ENG-QUESTION comment(s) are still open.
 ERROR  [publish] The page still has TBC values.
-FAIL (publish mode): 2 error(s), 1 input gap(s).
+FAIL (publish mode): 4 error(s), 1 input gap(s).
 exit code: 1
 

@@ -3,7 +3,7 @@
 
 Usage:
   validate_draft.py --check-input --config C.yaml [--baseline OLD.yaml]
-  validate_draft.py --config C.yaml [--notes N.md] --draft D.md [--publish]
+  validate_draft.py --config C.yaml [--notes N.md] --draft D.md --questions Q.md [--publish]
 
 Exit codes: 0 = pass, 1 = the draft has errors, 2 = the input is unusable.
 
@@ -187,6 +187,18 @@ def table_rows(text):
     return [r for r in rows if not all(re.fullmatch(r":?-+:?", c) for c in r)]
 
 
+def load_questions(text):
+    """Read the Status table in the questions file: {ID: (blocks, status, answer)}."""
+    for block in re.split(r"\n\s*\n", text):
+        rows = table_rows(block)
+        if rows and {"id", "blocks publishing", "status", "answer and source"} <= {c.lower() for c in rows[0]}:
+            header = [c.lower() for c in rows[0]]
+            cells = [dict(zip(header, row)) for row in rows[1:]]
+            return {c["id"]: (c.get("blocks publishing", ""), c.get("status", ""),
+                              c.get("answer and source", "")) for c in cells}
+    return {}
+
+
 def has_word(word, text):
     return re.search(rf"(?<![\w.]){re.escape(word)}(?![\w])", text, re.I) is not None
 
@@ -217,13 +229,15 @@ class Checker:
         if (check, message) not in self.errors:
             self.errors.append((check, message))
 
-    def run(self, publish=False):
+    def run(self, publish=False, questions=None, gaps=()):
         for check in (self.sections, self.links, self.object_table, self.object_prose,
                       self.identifiers, self.labels, self.numbers, self.absent_settings,
                       self.behaviors, self.vague, self.stage, self.duplicates, self.leftovers):
             check()
+        if questions is not None:
+            self.register(questions)
         if publish:
-            self.publishable()
+            self.publishable(questions, gaps)
         return self.errors
 
     def sections(self):
@@ -446,7 +460,38 @@ class Checker:
         if re.search(r"<!--\s*(IF|END IF)\b", self.raw):
             self.error("template", "Template IF comments are still in the page.")
 
-    def publishable(self):
+    def register(self, text):
+        """The page and the questions file must agree, so no question can disappear."""
+        questions = load_questions(text)
+        if not questions:
+            self.error("questions", "The questions file has no Status table.")
+        comments = re.findall(r"ENG-QUESTION(?:\s+(Q\d+))?\s*:", self.raw)
+        for found in comments:
+            if not found:
+                self.error("questions", "An ENG-QUESTION comment has no ID, such as Q1.")
+            elif found not in questions:
+                self.error("questions", f"{found} is in the page but not in the Status table.")
+        for name, (blocks, status, answer) in questions.items():
+            if blocks not in ("Yes", "No") or status not in ("Open", "Answered"):
+                self.error("questions", f"{name}: use Yes or No, and Open or Answered.")
+            elif status == "Open" and blocks == "Yes" and name not in comments:
+                self.error("questions", f"{name} is open, but its comment is missing from the page.")
+            elif status == "Answered" and answer in ("", "-"):
+                self.error("questions", f"{name} is marked Answered, but has no answer and source.")
+            elif status == "Answered" and name in comments:
+                self.error("questions", f"{name} is answered. Update the page, and remove its comment.")
+
+    def publishable(self, questions, gaps):
+        if questions is None:
+            self.error("publish", "--questions is required with --publish.")
+        else:
+            still_open = [name for name, (blocks, status, _) in load_questions(questions).items()
+                          if blocks != "No" and status != "Answered"]
+            if still_open:
+                self.error("publish", "Blocking questions are still open: " + ", ".join(still_open) + ".")
+        if gaps:
+            self.error("publish", f"{len(gaps)} input gap(s) are unresolved. Add the facts to the "
+                                  "configuration or the notes.")
         count = self.raw.count("ENG-QUESTION")
         if count:
             self.error("publish", f"{count} ENG-QUESTION comment(s) are still open.")
@@ -459,6 +504,7 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--notes")
     parser.add_argument("--draft")
+    parser.add_argument("--questions", help="the questions file, with its Status table")
     parser.add_argument("--baseline", help="the previous configuration of the same connector")
     parser.add_argument("--check-input", action="store_true", help="check only the configuration")
     parser.add_argument("--publish", action="store_true", help="also reject open questions and TBC values")
@@ -472,6 +518,7 @@ def main():
         if baseline and baseline["connector"] != config["connector"]:
             raise InputError("--baseline is for a different connector.")
         notes = Path(args.notes).read_text(encoding="utf-8") if args.notes else ""
+        questions = Path(args.questions).read_text(encoding="utf-8") if args.questions else None
         draft = Path(args.draft).read_text(encoding="utf-8") if args.draft else ""
     except (InputError, OSError) as err:
         print(f"INPUT REJECTED: {err}")
@@ -487,7 +534,7 @@ def main():
         print(f"INPUT OK: {len(gaps)} gap(s) and {len(changes)} change(s) to raise with engineering.")
         return 0
 
-    errors = Checker(config, notes, draft).run(args.publish)
+    errors = Checker(config, notes, draft).run(args.publish, questions, gaps)
     for check, message in errors:
         print(f"ERROR  [{check}] {message}")
     mode = "publish" if args.publish else "draft"

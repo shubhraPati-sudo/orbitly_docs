@@ -1,49 +1,47 @@
-I've drafted the Orbitly CRM Source page and the list of questions for engineering. The page passes draft validation but isn't ready to publish, because 8 of the 11 questions block it.
+I've drafted the Orbitly CRM Source page, but it isn't ready to publish: six of the nine questions for engineering block it. The script can't judge whether a sentence is true, clear, or useful, so the page also needs your review.
 
-The script can't judge whether a sentence is true, clear, or useful, so the page still needs your review. Final validator output:
-
+**Validator output**
 ```
 GAP    The release stage is not stated. Ask whether the connector is GA, beta, or Early Access, and whether it needs additional prerequisites.
 PASS (draft mode): 0 error(s), 1 input gap(s).
 ```
+I found no earlier configuration of this connector, so I couldn't check for removed or changed settings.
 
-## Questions that block publishing
-1. Is the connector GA, in beta, or in Early Access, and does it need additional prerequisites?
-2. Does the 60-minute default ingestion frequency apply to all teams? What are the maximum frequency and the custom range?
-3. What is the final name of the column that flags deleted rows? The notes say it is still being finalized.
-4. What are the page names, field labels, and buttons for OAuth and API key authentication?
-5. Is "Enterprise" an Orbitly plan, and does OAuth have a plan requirement?
-6. Does the 365-day historical sync duration also apply to the Full Load objects, `activities` and `users`?
-7. Which historical sync durations can users select, and can they change the value after creating the Pipeline?
-8. Are the standard Hevo steps correct for this connector?
+## Questions for engineering
 
-## Questions that don't block publishing
-- Do the two OAuth scopes cover all four objects?
-- Does the rate limit apply to an account, an API key, or a Pipeline?
-- Why does `users` use Full Load?
+**Blocks publishing**
+- **Q1:** Is the connector GA, in beta, or in Early Access? Does it need additional prerequisites, such as an Orbitly plan for OAuth?
+- **Q2:** What is the final name of the column that flags deleted rows? The notes say it is still being finalized.
+- **Q3:** What pages, buttons, and field labels does the reader see for OAuth and for the API key? Must they approve the OAuth scopes?
+- **Q4:** Does the 60-minute default ingestion frequency apply to all teams? What are the maximum frequency and any custom range?
+- **Q5:** What historical sync durations can a reader select? Can the duration be changed later, and does it apply to `activities` and `users`, which use Full Load?
+- **Q6:** Are the standard Hevo steps from the template correct for this connector?
+
+**Does not block publishing**
+- **Q7:** Who sets the limit of 100 requests per minute, and is it per account, user, or API key?
+- **Q8:** What are the button and field labels for creating an API key in Orbitly?
+- **Q9:** Why does `users` use Full Load? The notes explain only `activities`.
 
 ## Discrepancies
-The configuration and notes don't contradict each other. One value conflicts with standard Hevo text: the configuration sets a default frequency of 60 minutes, but the shared frequency page gives 6 hours for teams created after Release 2.21. I took the 6-hour figure from the skill's house style, not the live page. The draft uses 60 minutes.
+The configuration and the notes don't conflict with each other. There is one conflict with standard Hevo text:
+- **Configuration:** the default ingestion frequency is 60 minutes.
+- **Shared Hevo frequency page, as described in the house style:** the default is 6 hours for teams created after Release 2.21.
+
+The draft uses 60 minutes until Q4 is answered.
 
 ## Statements to confirm
-`questions.md` has the full list with reasons. Check these first:
-- **Template text:** this covers the Hevo steps, UI labels, and roles. The Team Administrator and Pipeline Administrator links both go to the same `#administrator` anchor.
-- **My interpretations:**
-  - The Enterprise plan belongs to the Orbitly account.
-  - The rate limit counts API requests.
-  - Deleted records aren't flagged for `activities` and `users`.
-- **Product name:** the configuration says "Orbitly CRM" and the notes say "Orbitly". I treated them as the same product.
+`questions.md` has the full list with reasons.
+- **Standard template text:** the introduction, the active account prerequisite, the Hevo roles, all the Hevo steps and labels, the Data Model introduction, and the login and "save it in a secure location" wording for the API key.
+- **My interpretation of settings:**
+  - Enterprise is the reader's Orbitly plan, not a Hevo plan.
+  - Hevo uses the two listed scopes for OAuth.
+  - Historical data covers the duration the reader specifies.
+  - Incremental objects ingest new and updated records using `updated_at`.
+  - Full Load objects are ingested in full in every run.
+  - Deleted records are not flagged for `activities` and `users`.
 
-## Before you publish
-- Replace the `TBC` date in Revision History with the publication date.
-- Resolve and remove each `ENG-QUESTION` comment, then run:
+The Revision History date is `TBC`; please fill it in when you publish.
 
-```
-python3 .claude/skills/draft-source-page/scripts/validate_draft.py --config inputs/orbitly_crm.yaml --notes inputs/orbitly_ticket_notes.md --draft drafts/orbitly_crm/orbitly-crm.md --publish
-```
-
-I had no earlier configuration to compare against. If one exists, send it to me and I can check for removed or changed settings.
-
-Files are in drafts/orbitly_crm:
+Files are in /tmp/claude-0/s/578331478573/scratchpad/runs/v4/AE/drafts/orbitly_crm:
 - orbitly-crm.md
 - questions.md

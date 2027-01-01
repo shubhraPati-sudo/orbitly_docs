@@ -2,6 +2,44 @@
 
 This log records each human review of the `draft-source-page` skill: what the reviewer asked for, what changed in the skill, and what changed in its output. Add the newest review at the top.
 
+## Review 2: 2027-01-01 (UTC)
+
+| | |
+| --- | --- |
+| **Reviewer** | [shubhraPati-sudo](https://github.com/shubhraPati-sudo) |
+| **Reviewed** | The publish check, after a page passed it with open questions |
+| **Decision** | Make the check stricter |
+| **Implemented by** | Claude Code, from the reviewer's instructions |
+
+### What the reviewer found
+
+During the content review of the Orbitly CRM page, Claude Code moved the open questions out of the page. The publish check then passed, although no question had been answered. The reviewer rejected the result, because it "deviates from the sanity check that blocks a publish", and then asked for a stricter check.
+
+The cause: the check only counted `ENG-QUESTION` comments, so removing the comments was enough to pass.
+
+### What changed in the skill
+
+- **Question register:** `questions.md` now has a Status table. Each question has an ID, and the comment in the page uses the same ID.
+- **Missing comments are errors:** if a blocking question is open and its comment is not in the page, even the draft check fails.
+- **Answers are required:** the publish check passes only when every blocking question is marked `Answered`, with an answer and its source.
+- **Input gaps block publishing:** for example, a missing release stage. Before, a gap was only a message.
+- **Rule for Claude:** `SKILL.md` now says never to remove a comment, delete a question, or mark a question as answered to make the check pass.
+
+### Evidence
+
+The same mistake was repeated on purpose. Every comment was removed from the skill's new draft for Input A with notes, and the `TBC` date was filled in:
+
+| Version of the check | Result |
+| --- | --- |
+| Before | PASS: 0 errors |
+| After | FAIL: 8 errors |
+
+Seven new tests cover these cases. All 17 tests pass. The updated skill was run again on all inputs, and the results are in [`test-results/final/`](../test-results/final/).
+
+### What the check still cannot do
+
+It trusts the questions file. It cannot tell whether a recorded answer is real, or whether someone deleted both a question and its comment. Both changes are visible in the pull request, so a reviewer must check them.
+
 ## Review 1: 2027-01-01 (UTC)
 
 | | |
@@ -31,7 +69,7 @@ The worked example was updated to show the new behavior. New tests cover the `va
 
 ### What changed in the output
 
-The updated skill was run again on Inputs A, A with notes, B, and C. Compare the run on Input A with notes [before](../test-results/before-review/input-a-with-notes/) and [after](../test-results/final/input-a-with-notes/) the review:
+The updated skill was run again on Inputs A, A with notes, B, and C. Compare the run on Input A with notes [before](../test-results/before-review/input-a-with-notes/) and [after](../test-results/after-skill-review/input-a-with-notes/) the review:
 
 | Topic | Before the review | After the review | Request |
 | --- | --- | --- | --- |
@@ -45,7 +83,7 @@ The updated skill was run again on Inputs A, A with notes, B, and C. Compare the
 | OAuth scopes | "Hevo requests the ... scopes" | "The OAuth scopes are ..." | 2 |
 | Interpretations | Not listed | 11 entries under "Statements to confirm" | 1 |
 
-The result for Input C did not change: the skill rejects it. Input B now has 15 questions, including separate ones for the removed `activities` and `users` objects.
+The result for Input C did not change: the skill rejects it. Input B had 15 questions in that run, including separate ones for the removed `activities` and `users` objects.
 
 ### What changed on the Orbitly CRM page
 

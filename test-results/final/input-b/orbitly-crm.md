@@ -3,16 +3,15 @@
 You can use Hevo Pipelines to replicate data from your Orbitly CRM account to the Destination database or data warehouse.
 
 You can authenticate your Orbitly CRM account with Hevo using OAuth or an API key.
-<!-- ENG-QUESTION: auth.methods lists api_key, but the auth.api_key block was removed. Is API key authentication still supported? If not, every mention of an API key must be removed from this page. -->
+<!-- ENG-QUESTION Q1: Is API key authentication supported? auth.methods lists it, but there is no auth.api_key block. -->
 
 ## Prerequisites
 
 - An active Orbitly CRM account from which data is to be ingested exists.
-- An API key is available, if you want to authenticate using an API key.
-  <!-- ENG-QUESTION: Does API key authentication require a specific Orbitly CRM plan? Who can create a key, and where in Orbitly CRM? -->
 - You are assigned the [Team Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator), [Team Collaborator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#collaborator), or [Pipeline Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator) role in Hevo to create the Pipeline.
 
-<!-- ENG-QUESTION: Is this connector GA, in beta, or in Early Access? Does it need any additional prerequisites? -->
+<!-- ENG-QUESTION Q1: If API key authentication is supported, what does it require, and where does the reader create the key? -->
+<!-- ENG-QUESTION Q11: Is this connector GA, in beta, or in Early Access? Does it need any additional prerequisites? -->
 
 ## Configuring Orbitly CRM as a Source
 
@@ -22,18 +21,18 @@ Perform the following steps to configure Orbitly CRM as the Source in your Pipel
 2. Click **+ Create Pipeline** in the [Pipelines List View](https://docs.hevodata.com/pipelines/familiarizing-with-the-pipelines-ui/#pipelines-list-view).
 3. On the **Select Source Type** page, select Orbitly CRM.
 4. On the **Select Destination Type** page, select the type of Destination you want to use.
-5. Authenticate your Orbitly CRM account using one of the following methods:
+5. Authenticate your Orbitly CRM account with Hevo using one of the following methods:
    - OAuth: Authorize Hevo to access your Orbitly CRM account with the `crm.objects.read` scope.
-     <!-- ENG-QUESTION: Was the second OAuth scope removed intentionally? Is crm.objects.read sufficient for every object on this page? -->
-   - API key: Provide the API key for your Orbitly CRM account.
-   <!-- ENG-QUESTION: What are the pages, buttons, and field labels for each authentication method? Does a user need a specific Orbitly CRM role to authorize Hevo? -->
+     <!-- ENG-QUESTION Q10: Is this list of scopes complete? -->
+   - API key: Provide your Orbitly CRM API key.
+     <!-- ENG-QUESTION Q1: Is this method supported, and what is the label of the field? -->
 6. On the **Configure your Orbitly CRM Source** page, specify the following:
    - **Pipeline Name**: A unique name for the Pipeline.
-   <!-- ENG-QUESTION: historical_sync was removed. Does this page have a historical sync setting? If so, what is the default duration, and can the user change it? -->
+     <!-- ENG-QUESTION Q9: Does this page have a historical sync setting? historical_sync is missing. -->
 7. Click **Test & Continue**.
 8. Proceed to configuring the data ingestion and setting up the Destination.
 
-<!-- ENG-QUESTION: Are these standard Hevo steps, page names, and buttons correct for this connector? -->
+<!-- ENG-QUESTION Q13: Are these standard Hevo steps, page names, and buttons correct for this connector? What does the reader click to authenticate? -->
 
 ## Data Replication
 
@@ -41,14 +40,15 @@ Perform the following steps to configure Orbitly CRM as the Source in your Pipel
 | --- | --- |
 | TBC | TBC |
 
-<!-- ENG-QUESTION: sync.default_frequency_minutes is lower than sync.min_frequency_minutes. What are the correct default and minimum values? Does the default apply to all teams? -->
+<!-- ENG-QUESTION Q2: What are the default and minimum ingestion frequencies? The configured default is lower than the configured minimum. -->
+<!-- ENG-QUESTION Q12: Does the default ingestion frequency apply to all teams? -->
 
-<!-- ENG-QUESTION: historical_sync was removed. Does Hevo ingest historical data for this connector? If so, for what duration? -->
+<!-- ENG-QUESTION Q9: Does Hevo ingest historical data for this connector? historical_sync is missing. -->
 
-- **Incremental Data**: Hevo ingests data incrementally for the `contacts` and `deals` objects. For the `deals` object, Hevo ingests new and updated records using the `updated_at` field.
-  <!-- ENG-QUESTION: contacts is incremental, but its cursor_field was removed. Which field does Hevo use for contacts? -->
+- **Incremental Data**: Hevo ingests new and updated records for the `contacts` and `deals` objects. For the `deals` object, Hevo uses the `updated_at` field.
+  <!-- ENG-QUESTION Q3: Which cursor field does Hevo use for contacts? -->
 
-<!-- ENG-QUESTION: The deletes block was removed. Does Hevo capture deleted records for this connector? If so, for which objects, and how do they appear in the Destination? -->
+<!-- ENG-QUESTION Q7: How does Hevo handle records that are deleted in the Source? The deletes setting is missing. -->
 
 ## Data Model
 
@@ -59,17 +59,18 @@ The following is the list of tables (objects) that are created at the Destinatio
 | `contacts` | Incremental | `id` | TBC |
 | `deals` | Incremental | TBC | `updated_at` |
 
-<!-- ENG-QUESTION: The primary_key of deals was removed. What is the primary key of deals? -->
-<!-- ENG-QUESTION: The activities object was removed from the configuration. Is this intentional? -->
-<!-- ENG-QUESTION: The users object was removed from the configuration. Is this intentional? -->
+<!-- ENG-QUESTION Q3: What is the cursor field of contacts? -->
+<!-- ENG-QUESTION Q4: What is the primary key of deals? -->
+<!-- ENG-QUESTION Q5: Is this object list complete? See Q5 in questions.md. -->
+<!-- ENG-QUESTION Q6: Is this object list complete? See Q6 in questions.md. -->
 
 ## Source Considerations
 
-<!-- ENG-QUESTION: rate_limit is commented out. Does a rate limit apply? If so, what is the limit, and what does Hevo do when it is reached? -->
+<!-- ENG-QUESTION Q8: rate_limit is commented out. Is there an API rate limit, and what does Hevo do when it is reached? -->
 
 ## Limitations
 
-<!-- ENG-QUESTION: The configuration does not state any limitations. What are the limitations of this connector, if any? -->
+<!-- ENG-QUESTION Q14: What are the limitations of this connector? The configuration states none. -->
 
 ## Revision History
 
