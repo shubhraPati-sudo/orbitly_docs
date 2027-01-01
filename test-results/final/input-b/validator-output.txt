@@ -5,6 +5,7 @@ GAP    objects.deals has no primary_key.
 GAP    deletes is missing.
 GAP    rate_limit is commented out.
 GAP    historical_sync is missing.
+GAP    The release stage is not stated. Ask whether the connector is GA, beta, or Early Access, and whether it needs additional prerequisites.
 GAP    sync.default_frequency_minutes (15) is lower than sync.min_frequency_minutes (30). Publish neither value until this is resolved.
 CHANGED  auth.oauth2.scopes: ['crm.objects.read', 'crm.schemas.read'] -> ['crm.objects.read']
 REMOVED  auth.api_key.header (was X-Orbitly-Key)
@@ -24,7 +25,7 @@ REMOVED  rate_limit.on_limit (was backoff_and_retry)
 CHANGED  sync.default_frequency_minutes: 60 -> 15
 REMOVED  historical_sync.default_days (was 365)
 REMOVED  historical_sync.configurable (was True)
-PASS (draft mode): 0 error(s), 7 input gap(s).
+PASS (draft mode): 0 error(s), 8 input gap(s).
 exit code: 0
 
 $ validate_draft.py --config inputs/orbitly_crm_revised.yaml --baseline inputs/orbitly_crm.yaml --draft test-results/final/input-b/orbitly-crm.md --publish
@@ -34,6 +35,7 @@ GAP    objects.deals has no primary_key.
 GAP    deletes is missing.
 GAP    rate_limit is commented out.
 GAP    historical_sync is missing.
+GAP    The release stage is not stated. Ask whether the connector is GA, beta, or Early Access, and whether it needs additional prerequisites.
 GAP    sync.default_frequency_minutes (15) is lower than sync.min_frequency_minutes (30). Publish neither value until this is resolved.
 CHANGED  auth.oauth2.scopes: ['crm.objects.read', 'crm.schemas.read'] -> ['crm.objects.read']
 REMOVED  auth.api_key.header (was X-Orbitly-Key)
@@ -53,8 +55,8 @@ REMOVED  rate_limit.on_limit (was backoff_and_retry)
 CHANGED  sync.default_frequency_minutes: 60 -> 15
 REMOVED  historical_sync.default_days (was 365)
 REMOVED  historical_sync.configurable (was True)
-ERROR  [publish] 13 ENG-QUESTION comment(s) are still open.
+ERROR  [publish] 16 ENG-QUESTION comment(s) are still open.
 ERROR  [publish] The page still has TBC values.
-FAIL (publish mode): 2 error(s), 7 input gap(s).
+FAIL (publish mode): 2 error(s), 8 input gap(s).
 exit code: 1
 
