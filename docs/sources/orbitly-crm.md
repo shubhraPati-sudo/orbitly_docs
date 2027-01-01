@@ -1,14 +1,15 @@
 # Orbitly CRM
 
-You can use Hevo Pipelines to replicate data from your Orbitly CRM account to the Destination database or data warehouse.
+You can use Hevo Pipelines to replicate contacts, deals, activities, and users from your Orbitly CRM account to the Destination database or data warehouse.
 
 You can authenticate your Orbitly CRM account with Hevo using OAuth or an API key.
 
 ## Prerequisites
 
 - An active Orbitly CRM account from which data is to be ingested exists.
-- To authenticate using OAuth, the user who authorizes Hevo is an Orbitly account admin.
-- To authenticate using an API key, your Orbitly CRM account is on the Enterprise plan, and an [API key](#creating-an-api-key) is available.
+- The following requirement is met for your authentication method:
+  - **OAuth**: The user who authorizes Hevo is an Orbitly account admin.
+  - **API key**: Your Orbitly CRM account is on the Enterprise plan, and an Orbitly account admin has [created an API key](#creating-an-api-key).
 - You are assigned the [Team Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator), [Team Collaborator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#collaborator), or [Pipeline Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator) role in Hevo to create the Pipeline.
 
 <!-- ENG-QUESTION: Is this connector GA, in beta, or in Early Access? Does it need any additional prerequisites? -->
@@ -16,13 +17,16 @@ You can authenticate your Orbitly CRM account with Hevo using OAuth or an API ke
 
 ## Creating an API Key
 
-**Note**: Only an Orbitly account admin can perform these steps.
+Skip this section if you authenticate using OAuth.
+
+**Note**: Only an Orbitly account admin can create an API key. The key is shown only once, when it is created.
 
 Perform the following steps to create an API key:
 
 1. Log in to your Orbitly CRM account.
 2. Go to **Admin** > **Integrations** > **API Keys**.
-3. Create an API key. The key is shown only once, when it is created, so copy it at this point and save it.
+3. Create an API key.
+4. Copy the API key, and save it.
 
 ## Configuring Orbitly CRM as a Source
 
@@ -33,7 +37,7 @@ Perform the following steps to configure Orbitly CRM as the Source in your Pipel
 3. On the **Select Source Type** page, select Orbitly CRM.
 4. On the **Select Destination Type** page, select the type of Destination you want to use.
 5. Authenticate your Orbitly CRM account using one of the following methods:
-   - **OAuth**: Authorize Hevo to access your Orbitly CRM account. The OAuth scopes are `crm.objects.read` and `crm.schemas.read`.
+   - **OAuth**: As an Orbitly account admin, authorize Hevo to access your Orbitly CRM account. The OAuth scopes are `crm.objects.read` and `crm.schemas.read`.
    - **API key**: Specify the API key that you created.
    <!-- ENG-QUESTION: What are the page names, field labels, and buttons for selecting and completing each authentication method? -->
 6. On the **Configure your Orbitly CRM Source** page, specify the following:
@@ -56,11 +60,11 @@ Perform the following steps to configure Orbitly CRM as the Source in your Pipel
 - **Historical Data**: Hevo ingests historical data for the duration that you specify while configuring the Source.
   <!-- ENG-QUESTION: Does the historical sync duration also apply to the Full Load objects, activities and users? -->
 - **Incremental Data**: Hevo ingests new and updated records for the `contacts` and `deals` objects, using the `updated_at` field.
-- **Full Load Data**: Hevo replicates the `activities` and `users` objects using Full Load. Hevo uses this mode for `activities` because the Orbitly API does not return an `updated_at` value for that object.
+- **Full Load Data**: Hevo replicates the `activities` and `users` objects using Full Load.
 
 ### Deleted Records
 
-When a record is deleted from the `contacts` or `deals` object in Orbitly CRM, the row stays in the Destination and is flagged as deleted.
+When a record is deleted from the `contacts` or `deals` object in Orbitly CRM, Hevo does not remove the row from the Destination. The row is flagged as deleted.
 <!-- ENG-QUESTION: What is the final name of the column that flags deleted rows? -->
 
 ## Data Model
@@ -77,6 +81,7 @@ The following is the list of tables (objects) that are created at the Destinatio
 ## Source Considerations
 
 - The API rate limit is 100 requests per minute. When this limit is reached, Hevo backs off and retries.
+- The Orbitly API does not return an `updated_at` value for activities. As a result, Hevo replicates the `activities` object using Full Load.
 
 ## Limitations
 

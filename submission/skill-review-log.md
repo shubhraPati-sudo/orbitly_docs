@@ -47,6 +47,26 @@ The updated skill was run again on Inputs A, A with notes, B, and C. Compare the
 
 The result for Input C did not change: the skill rejects it. Input B now has 15 questions, including separate ones for the removed `activities` and `users` objects.
 
+### What changed on the Orbitly CRM page
+
+The page was drafted again from the new output, and then edited. Changes from the page that was first submitted:
+
+| Section | First submitted | Now | Request |
+| --- | --- | --- | --- |
+| Whole page | Open questions were tracked only outside the page. | Eight hidden `ENG-QUESTION` comments mark each point that needs confirmation. Readers do not see them, and they make the publish check fail until they are resolved. | 1 |
+| Prerequisites | No mention of a release stage | Flagged for confirmation: GA, beta, or Early Access, and any additional prerequisites | 3 |
+| Prerequisites | The Enterprise plan was stated as a fact. | Still stated, and flagged: whose plan it is, and whether OAuth needs one | 1 |
+| Configuration steps | Standard steps, not flagged on the page | Flagged for confirmation | 1 |
+| API key steps | Advice to save the key "in a secure location like any other password" | "Copy the API key, and save it." The advice is not in the inputs. | 2 |
+| Step 5, OAuth | "Log in to Orbitly CRM ... Hevo uses the ... scopes" | No login step, because the input does not describe one. "The OAuth scopes are ..." | 2 |
+| Historical Data | "The first run of the Pipeline ingests historical data ..., and loads it to the Destination" | "Hevo ingests historical data for the duration that you specify ..." | 2 |
+| Incremental Data | "Once the historical load is complete ..." | Removed. The input does not give this order. | 2 |
+| Full Load Data | "in full in every run of the Pipeline" | "using Full Load", as in the input | 2 |
+| Source Considerations | "Hevo waits and then retries the requests" | "Hevo backs off and retries" | 2 |
+| Revision History | A publication date | `TBC`, because the page cannot be published until the questions are answered | 1 |
+
+These edits to the new draft came from the first version, because the inputs support them: requirements grouped by authentication method, the show-once warning before the API key steps, and the reason for `activities` using Full Load under Source Considerations.
+
 ### What is still a manual check
 
 The `vague` check finds a fixed list of words. It cannot recognize a confident guess. Step 4 of the skill and a human review cover that.
