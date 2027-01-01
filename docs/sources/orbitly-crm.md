@@ -119,7 +119,7 @@ Hevo ingests Orbitly CRM data every 60 minutes by default. To select a different
 
 #### Can I set an ingestion frequency shorter than 30 minutes for Orbitly CRM?
 
-No. The minimum ingestion frequency for the Orbitly CRM Source is 30 minutes.
+The shortest ingestion frequency that you can set for the Orbitly CRM Source is 30 minutes.
 
 #### How much historical data does Hevo ingest from Orbitly CRM?
 
