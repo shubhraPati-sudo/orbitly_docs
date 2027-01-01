@@ -13,7 +13,7 @@ This log records each human review of the `draft-source-page` skill: what the re
 
 ### What the reviewer found
 
-During the content review of the Orbitly CRM page, Claude Code moved the open questions out of the page. The publish check then passed, although no question had been answered. The reviewer rejected the result, because it "deviates from the sanity check that blocks a publish", and then asked for a stricter check.
+During the content review of the Orbitly CRM page, Claude Code moved the open questions out of the page. The publish check then passed, although no question had been answered. The reviewer rejected the result because it bypassed the control that prevents premature publication, and then required a stricter check.
 
 The cause: the check only counted `ENG-QUESTION` comments, so removing the comments was enough to pass.
 
@@ -51,11 +51,11 @@ It trusts the questions file. It cannot tell whether a recorded answer is real, 
 
 ### What the reviewer asked for
 
-The reviewer asked for these rules to apply to both the page and the list of questions. Quoted as written:
+The reviewer established three requirements for both the page and the list of questions:
 
-1. > Any vague phrasing, made up information or guesses flag it for confirmation
-2. > Make sure the draft strictly aligns with the input, no deviation, if any discrepancy, flag it.
-3. > Question if this is a GA/beta feature/ Early access feature or if required any specific additional prerequisites
+1. Flag vague phrasing, unsupported information, and assumptions for confirmation.
+2. Align the draft strictly with the inputs, and flag every discrepancy.
+3. Confirm whether the feature is generally available, in beta, or in Early Access, and whether it requires additional prerequisites.
 
 ### What changed in the skill
 

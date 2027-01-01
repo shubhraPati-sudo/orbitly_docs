@@ -2,99 +2,103 @@
 
 | | |
 | --- | --- |
-| **Reviewer and decision maker** | [shubhraPati-sudo](https://github.com/shubhraPati-sudo) |
-| **Drafting and edits** | Claude Code, from the reviewer's instructions |
-| **Period** | 2026-12-31 to 2027-01-01 (UTC) |
+| **Reviewer and decision maker** | [Shubhra Pati](https://github.com/shubhraPati-sudo) |
+| **Drafting and implementation** | Claude Code, under the reviewer's direction |
+| **Review period** | From 2026-12-31 (UTC) |
 
-This page summarizes how the skill and the page changed through review. Quotes are the reviewer's own words.
+This document records how the skill and the Orbitly CRM page developed through successive reviews. Each entry summarizes the reviewer's direction, the resulting changes, and the supporting evidence.
 
-## At a glance
+## Summary
 
-| Iteration | The reviewer's input | Outcome |
+| Iteration | Reviewer's direction | Outcome |
 | --- | --- | --- |
-| 0 | Gave the assignment brief and inputs | First version of the skill, test results, and page |
-| 1 | Set three drafting rules | Skill updated and run again; page redrafted |
-| 2 | Set eight content quality criteria | Page rewritten, with FAQs added |
-| 3 | Rejected a change that defeated the publish check | Open questions restored in the page |
-| 4 | Asked for a stricter check | A page can no longer pass because its question comments were removed |
-| 5 | Checked the work against the assignment brief, and asked for two gaps to be fixed | Actual outputs added to the Parts 3 and 5 document; unsupported FAQ text removed |
-| 6 | Asked for SEO keywords to improve searchability | 25 keywords added to the page metadata |
+| 0 | Provided the assignment brief and source inputs | Initial skill, test results, and page |
+| 1 | Established three drafting requirements | Skill updated and rerun; page redrafted |
+| 2 | Defined eight content quality criteria | Page revised, and FAQs added |
+| 3 | Rejected a change that weakened the publish check | Open questions reinstated on the page |
+| 4 | Required a stricter publish check | Check now depends on recorded answers |
+| 5 | Requested an assessment against the assignment brief, and prioritized the corrections | Actual outputs added to the report; unsupported FAQ text removed |
+| 6 | Requested keyword metadata | 25 search terms added to the page |
 
-## Iteration 1: Drafting rules for the skill
+## Iteration 1: Drafting requirements
 
-**The reviewer asked for:**
+**Direction:** The reviewer established three requirements for the page and the list of questions:
 
-> Any vague phrasing, made up information or guesses flag it for confirmation
+1. Flag vague phrasing, unsupported information, and assumptions for confirmation.
+2. Align the draft strictly with the inputs, and flag every discrepancy.
+3. Confirm whether the feature is generally available, in beta, or in Early Access, and whether it requires additional prerequisites.
 
-> Make sure the draft strictly aligns with the input, no deviation, if any discrepancy, flag it.
+**Changes:** The skill compares each sentence with the inputs, and lists discrepancies and statements to confirm. It asks about the release stage whenever the inputs do not specify one. The validation script rejects vague terms and unsupported release stages.
 
-> Question if this is a GA/beta feature/ Early access feature or if required any specific additional prerequisites
+**Effect on the page:** The release stage, the Enterprise plan requirement, and the standard Hevo steps were flagged for confirmation. Details that the inputs do not support were removed, such as an OAuth login step.
 
-**What changed:** the skill now compares each sentence with the input, lists discrepancies and statements to confirm, and always asks about the release stage if the inputs do not give one. The validator rejects vague words and unsupported release stages.
+**Commits:** Skill update [`518de8e`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/518de8e47da61e9719791c49b58c2e11c9757e5a), unedited draft [`44f98b2`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/44f98b21e82da100d29ab536180431a2142e900d), page edits [`6fb8184`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/6fb8184b957c813ce2aa2503343588a0749301b1)
 
-**Effect on the page:** the release stage, the Enterprise plan, and the standard Hevo steps were flagged. Details that the input does not state were removed, such as an OAuth login step.
+**Details:** [Skill review log](skill-review-log.md), Review 1
 
-**Commits:** skill [`518de8e`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/518de8e47da61e9719791c49b58c2e11c9757e5a), new skill draft [`44f98b2`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/44f98b21e82da100d29ab536180431a2142e900d), page edits [`6fb8184`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/6fb8184b957c813ce2aa2503343588a0749301b1). **Details:** [skill review log](skill-review-log.md), Review 1.
+## Iteration 2: Content quality criteria
 
-## Iteration 2: Content quality
+**Direction:** The reviewer defined eight criteria: professional tone, actionable instructions, precise terminology, search discoverability, accurate links, comprehensive FAQs, clear navigation without promotional language, and complete sentences.
 
-**The reviewer asked for** a professional tone, specific and actionable instructions, precise terms instead of "this" and "it", search keywords, working links, comprehensive FAQs, easy navigation without sales language, and complete sentences.
+**Changes:** The page was revised against each criterion. The revision added FAQs, tested links, and a search title and description. It removed vague pronouns and visible placeholders.
 
-**What changed:** 13 FAQs, 12 tested links, a search title and description, and no vague pronouns or visible placeholders.
+**Commits:** [`1f7670a`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/1f7670a511913ae9611a7d3d36a88191f128ab63), [`bbb01c1`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/bbb01c1523b598c34e222ffeba3d19667209abe4)
 
-**Commits:** [`1f7670a`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/1f7670a511913ae9611a7d3d36a88191f128ab63), [`bbb01c1`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/bbb01c1523b598c34e222ffeba3d19667209abe4). **Details:** [content review log](content-review-log.md), with all eight comments and before and after examples.
+**Details:** [Content review log](content-review-log.md), which lists each criterion with examples
 
-## Iteration 3: Rejected change
+## Iteration 3: Publish check upheld
 
-**What went wrong:** to clear the placeholders, Claude Code moved eight unanswered questions out of the page. The publish check then passed.
+**Issue:** To remove placeholders, Claude Code moved eight unanswered questions from the page to a separate file. As a result, the page passed the publish check before engineering had answered the questions.
 
-**The reviewer's decision:**
+**Direction:** The reviewer rejected the change because it bypassed the control that prevents premature publication, and required the open questions to remain on the page.
 
-> This deviates from the sanity check that blocks a publish
+**Changes:** The eight questions were reinstated. Four FAQ statements that required confirmation were flagged in the same way.
 
-> Keep the open questions
+**Commit:** [`c55da93`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/c55da937b9c36dfbccecb5a580129bde7a821726)
 
-**What changed:** the eight questions went back into the page, and four FAQ statements that need confirmation were flagged in the same way.
-
-**Commit:** [`c55da93`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/c55da937b9c36dfbccecb5a580129bde7a821726). **Details:** [content review log](content-review-log.md), "Follow-up decision".
+**Details:** [Content review log](content-review-log.md), "Follow-up decision"
 
 ## Iteration 4: Stricter publish check
 
-**The reviewer asked for:**
+**Direction:** The reviewer required a stricter check, and a consolidated record of all reviews.
 
-> Add stricter check and update
+**Changes:** Each question has an ID, a status, and a recorded answer. The publish check fails if a blocking question is open, if its comment is missing from the page, or if the inputs contain gaps.
 
-**What changed:** each question has an ID, a status, and a recorded answer. The publish check fails if a blocking question is open, if its comment is missing from the page, or if the inputs have gaps.
+**Evidence:** All question comments were deliberately removed from a new draft to reproduce the issue from Iteration 3. The previous check passed the draft. The revised check rejected it with eight errors.
 
-**Evidence:** the mistake from iteration 3 was repeated on purpose on a new skill draft. The old check passed it. The new check fails it with 8 errors.
+**Commit:** [`18fcc5d`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/18fcc5dd8e4dac7a7b7f0074fe3aa8f1b3a5052c)
 
-**Commit:** [`18fcc5d`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/18fcc5dd8e4dac7a7b7f0074fe3aa8f1b3a5052c). **Details:** [skill review log](skill-review-log.md), Review 2.
+**Details:** [Skill review log](skill-review-log.md), Review 2
 
-## Iteration 5: Check against the brief
+## Iteration 5: Assessment against the assignment brief
 
-**The reviewer asked:**
+**Direction:** The reviewer requested an assessment of the work against the assignment brief, and selected two gaps for correction.
 
-> Does our process strictly aligns with whatever they want
+**Findings and changes:**
 
-**What the check found, and what changed:**
+- The Parts 3 and 5 document linked to the actual outputs without showing them. The document now presents the output and validation results for Inputs A, B, and C.
+- Four FAQ statements extended beyond the inputs. The statements were removed or replaced with information from the engineering ticket. The related questions remain on record.
 
-- The Parts 3 and 5 document only linked to the actual outputs. It now shows the output and the validator result for Inputs A, B, and C.
-- Four FAQ statements went beyond the inputs. They were removed or replaced with what the ticket says. Their questions stay on record.
+**Commits:** [`6b8d73c`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/6b8d73c211c7505e524a79717a52f058484e532b), [`382ab0b`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/382ab0bd8098e65709e73fcb7e8adeb70b79218a)
 
-**Details:** [Parts 3 and 5](parts-3-and-5.md) and [content review log](content-review-log.md), "Final check against the assignment brief".
+**Details:** [Parts 3 and 5](parts-3-and-5.md), and [content review log](content-review-log.md), "Final check against the assignment brief"
 
-## Iteration 6: SEO keywords
+## Iteration 6: Keyword metadata
 
-**The reviewer asked for** a keywords section after the page description, "with all seo keywords to increase searchability".
+**Direction:** The reviewer requested a keywords section after the page description to improve searchability.
 
-**What changed:** the page metadata now has 25 keywords, such as "Orbitly CRM connector", "Orbitly CRM API key", and "Orbitly CRM data replication". Each keyword matches a topic that the page covers.
+**Changes:** The page metadata includes 25 search terms. Each term corresponds to a topic that the page covers.
 
-**Limit:** Google does not use keyword metadata for ranking. The list can help the search on a documentation site, if that search reads it. The page title, description, headings, and FAQs also contain the main search terms.
+**Limitation:** Google does not use keyword metadata for ranking. The keywords support documentation site searches that index the field. The title, description, headings, and FAQs also contain the main search terms.
 
-**Commit:** [`a4dd3a3`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/a4dd3a3f7cc00377df619bdefe68a2cd9e86e14e). **Details:** [content review log](content-review-log.md), comment 4.
+**Commit:** [`a4dd3a3`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/a4dd3a3f7cc00377df619bdefe68a2cd9e86e14e)
+
+**Details:** [Content review log](content-review-log.md), comment 4
 
 ## Current status
 
-- **Draft check:** passes.
-- **Publish check:** fails, as intended. Engineering has not answered the eight blocking [open questions](open-questions.md).
-- **Not checked:** the drafting rules are checked only in part by the script, and the eight content criteria are not part of the skill. Both rely on a human review.
+| Item | Status |
+| --- | --- |
+| Draft check | Passes |
+| Publish check | Fails, as intended, until engineering answers the eight blocking [open questions](open-questions.md) |
+| Manual review | Still required. The script verifies the drafting requirements only in part, and the content quality criteria are not part of the skill. |

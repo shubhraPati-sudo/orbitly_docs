@@ -58,7 +58,7 @@ These counts show that the comments were applied. They do not measure how well t
 ## Follow-up decision: keep the publish check effective
 
 - **What happened:** the first version of this revision moved the eight open questions out of the page to clear the placeholders. The publish check then passed, although engineering had not answered any of them.
-- **Reviewer's decision:** shubhraPati-sudo rejected the change, because it "deviates from the sanity check that blocks a publish", and asked to keep the open questions.
+- **Reviewer's decision:** Shubhra Pati rejected the change because it bypassed the control that prevents premature publication, and required the open questions to remain on the page.
 - **Result:** the eight questions are back in the page. The four FAQ statements that need confirmation are now flagged in the same way. The publish check fails until all 12 are resolved.
 - **Later change:** the reviewer then asked for a stricter check, so that this cannot happen in the same way again. See Review 2 in the [skill review log](skill-review-log.md).
 
