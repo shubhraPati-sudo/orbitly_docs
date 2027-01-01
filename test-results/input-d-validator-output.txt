@@ -1,4 +1,5 @@
 $ validate_draft.py --config inputs/orbitly_crm.yaml --notes inputs/orbitly_ticket_notes.md --draft inputs/orbitly_ai_draft.md
+GAP    The release stage is not stated. Ask whether the connector is GA, beta, or Early Access, and whether it needs additional prerequisites.
 ERROR  [sections] Missing section '## Configuring Orbitly CRM as a Source'.
 ERROR  [sections] Missing section '## Data Replication'.
 ERROR  [sections] Missing section '## Data Model'.
@@ -18,5 +19,5 @@ ERROR  [behavior] Not every object supports deletes or behaves the same: "This a
 ERROR  [behavior] Hevo backs off and retries at the limit: "If the limit is exceeded, the Pipeline fails."
 ERROR  [settings] Prerequisites does not mention the Enterprise plan (auth.api_key.requires_plan).
 ERROR  [duplicates] Repeated sentence: "Hevo replicates the contacts, deals, activities, and users objects incrementally, using the updated_at field."
-FAIL (draft mode): 19 error(s), 0 input gap(s).
+FAIL (draft mode): 19 error(s), 1 input gap(s).
 exit code: 1

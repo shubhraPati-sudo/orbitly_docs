@@ -7,16 +7,20 @@
 
 # Part 3: Test the skill
 
+These are the results from the current version of the skill, which was updated after a human review. See the [skill review log](skill-review-log.md).
+
 Each run used headless Claude Code (`claude -p "/draft-source-page <config>"`) in a separate folder that held only the skill and that run's inputs. No run could see Input D or another run's output.
 
 | Input | What the skill did | Draft check | Publish check | Actual output |
 | --- | --- | --- | --- | --- |
-| A | Drafted a full page. Raised the missing API key steps and admin roles as questions. | PASS, 0 gaps | FAIL: 8 open questions, `TBC` date | [Folder](../test-results/final/input-a/) |
-| A with notes (E) | Drafted a full page with API key steps. Did not name the undecided flag column. | PASS, 0 gaps | FAIL: 6 open questions, `TBC` date | [Folder](../test-results/final/input-a-with-notes/) |
-| B | Drafted a partial page. Published neither conflicting frequency, and used `TBC` for missing keys. | PASS, 7 gaps | FAIL: 13 open comments, `TBC` cells | [Folder](../test-results/final/input-b/) |
+| A | Drafted a full page. Raised the missing API key steps and admin roles as questions. | PASS, 1 gap | FAIL: 10 open questions, `TBC` date | [Folder](../test-results/final/input-a/) |
+| A with notes (E) | Drafted a full page with API key steps. Did not name the undecided flag column. | PASS, 1 gap | FAIL: 8 open questions, `TBC` date | [Folder](../test-results/final/input-a-with-notes/) |
+| B | Drafted a partial page. Published neither conflicting frequency, and used `TBC` for missing keys. | PASS, 8 gaps | FAIL: 16 open comments, `TBC` cells | [Folder](../test-results/final/input-b/) |
 | C | Stopped, and wrote no page, because the input is a Destination. | Input rejected (exit code 2) | Not applicable | [Folder](../test-results/final/input-c/) |
 
 Each folder has Claude's response, the validator output, and, except for Input C, the draft page and the questions.
+
+One gap is common to all three drafts: the configuration does not state a release stage.
 
 The publish failures are intended. A draft can pass only the draft check while engineering questions are open.
 
@@ -25,7 +29,7 @@ The publish failures are intended. A draft can pass only the draft check while e
 | Problem in the input | What the page does |
 | --- | --- |
 | The default frequency (15) is lower than the minimum (30). | Shows `TBC` for both. |
-| `api_key` is listed as a method but has no settings. | Describes OAuth only, and asks. |
+| `api_key` is listed as a method but has no settings. | Lists both methods, gives no API key steps or plan, and asks whether the method is still supported. |
 | `contacts` is incremental but has no cursor field. | Shows `TBC`. |
 | `deals` has no primary key. | Shows `TBC`. |
 | `rate_limit` is commented out. | Treats it as absent. Does not publish 100. |
@@ -41,9 +45,9 @@ The publish failures are intended. A draft can pass only the draft check while e
 1. The script has a new `--baseline <previous config>` option that lists every `REMOVED`, `CHANGED`, and `ADDED` setting.
 2. `SKILL.md` tells Claude to look for a previous configuration of the same connector, and to ask about each removal. It may use the baseline only for questions, never as a source of facts for the page.
 
-**Result.** With Input A as the baseline, the [new questions for Input B](../test-results/final/input-b/questions.md) include "Were the `activities` and `users` objects removed intentionally?", marked as blocking. The page still contains nothing from Input A.
+**Result.** With Input A as the baseline, the [new questions for Input B](../test-results/final/input-b/questions.md) ask whether `activities` and `users` were each removed intentionally, and mark both questions as blocking. The page still contains nothing from Input A.
 
-Limit of this evidence: the first run did not have Input A in its folder, and each version was run once per input. Model output varies between runs.
+Limit of this evidence: the first run did not have Input A in its folder, and each version of the skill was run once per input. Model output varies between runs.
 
 ## Smaller fixes from the same round
 
@@ -67,7 +71,7 @@ Limit of this evidence: the first run did not have Input A in its folder, and ea
 | 7 | "API token", "Create Token" | Orbitly calls it an API key. No input mentions a **Create Token** button. | Use "API key" throughout. Describe the action without naming a button. |
 | 8 | "The minimum frequency is 15 minutes." | The minimum is 30 minutes. | Default: 60 minutes. Minimum: 30 minutes. |
 | 9 | "1,000 API requests per minute" | The limit is 100. The draft overstates it by ten times. | 100 API requests per minute |
-| 10 | "If the limit is exceeded, the Pipeline fails." | `on_limit` is `backoff_and_retry`. Readers would troubleshoot a failure that is not expected. | When the limit is reached, Hevo waits and then retries the requests. |
+| 10 | "If the limit is exceeded, the Pipeline fails." | `on_limit` is `backoff_and_retry`. Readers would troubleshoot a failure that is not expected. | When the limit is reached, Hevo backs off and retries. |
 | 11 | A link to "Troubleshooting Orbitly CRM" | The page does not exist. The address returned a 404 error on 2026-12-31. It is also not a working Markdown link. | Remove it. |
 
 ## Missing information
@@ -100,27 +104,29 @@ The complete correction is the Orbitly CRM page in the Part 4 pull request.
 
 **Answer before publishing**
 
-1. **How does a user choose and complete each authentication method in Hevo?** Please give the page names, field labels, and buttons for OAuth and for the API key, in order. The inputs describe no Hevo screens. The page uses the standard steps from live Source pages and general wording for authentication.
-2. **Does the 60-minute default apply to all teams?** Hevo's [Ingestion and Loading Frequency](https://docs.hevodata.com/data-ingestion/ingestion-and-loading-frequency/) page gives a default of 6 hours for teams created after Release 2.21.
-3. **What is the final name of the flag column, and what value marks a deleted row?** Hevo's shared documentation describes a standard column for deletes. Will Orbitly CRM use it? The page leaves the name out because the ticket says that it is undecided.
-4. **Does the historical sync duration apply to `activities` and `users`?** Both are Full Load objects, and the configuration sets one duration for the whole connector.
-5. **Can the historical sync duration be changed after the Pipeline is created, and which values can a user select?** `configurable: true` does not say. On the live HubSpot and Pipedrive pages, it cannot be changed.
-6. **Is Input B or Input A current?** Input B removes two objects, a scope, deletes, historical sync, and the Enterprise requirement, and its default frequency is lower than its minimum. The page uses Input A.
+1. **Is this connector GA, in beta, or in Early Access, and does it need any additional prerequisites?** No input says. If it is not GA, the page needs a note, and Prerequisites may be incomplete.
+2. **How does a user choose and complete each authentication method in Hevo?** Please give the page names, field labels, and buttons for OAuth and for the API key, in order. The inputs describe no Hevo screens. The page uses the standard steps from live Source pages and general wording for authentication.
+3. **Does the 60-minute default apply to all teams?** Hevo's [Ingestion and Loading Frequency](https://docs.hevodata.com/data-ingestion/ingestion-and-loading-frequency/) page gives a default of 6 hours for teams created after Release 2.21.
+4. **What is the final name of the flag column, and what value marks a deleted row?** Hevo's shared documentation describes a standard column for deletes. Will Orbitly CRM use it? The page leaves the name out because the ticket says that it is undecided.
+5. **Does the historical sync duration apply to `activities` and `users`?** Both are Full Load objects, and the configuration sets one duration for the whole connector.
+6. **Can the historical sync duration be changed after the Pipeline is created, and which values can a user select?** `configurable: true` does not say. On the live HubSpot and Pipedrive pages, it cannot be changed.
+7. **Whose plan is "Enterprise", and does OAuth need a plan?** `requires_plan` does not say whether it is an Orbitly or a Hevo plan. The page says Orbitly CRM. The configuration has no plan requirement for OAuth.
+8. **Is Input B or Input A current?** Input B removes two objects, a scope, deletes, historical sync, and the Enterprise requirement, and its default frequency is lower than its minimum. The page uses Input A.
 
 **Useful, but the page is correct without them**
 
-7. What happens to `activities` and `users` rows in the Destination when the record is deleted in Orbitly CRM?
-8. Does the limit of 100 requests per minute apply per account, per user, or per key? Do other integrations share it?
-9. How many times does Hevo retry, and what does the user see if the retries do not succeed?
-10. What happens to the Pipeline if the admin who authorized OAuth, or created the API key, leaves or loses the admin role?
-11. What are the maximum frequency and the custom frequency range?
-12. Which plans support OAuth? The configuration has a plan requirement only for API keys.
-13. Why does `users` use Full Load?
-14. Which release does this connector ship in, for the Revision History?
+9. What happens to `activities` and `users` rows in the Destination when the record is deleted in Orbitly CRM?
+10. Does the limit of 100 requests per minute apply per account, per user, or per key? Do other integrations share it?
+11. How many times does Hevo retry, and what does the user see if the retries do not succeed?
+12. What happens to the Pipeline if the admin who authorized OAuth, or created the API key, leaves or loses the admin role?
+13. What are the maximum frequency and the custom frequency range?
+14. Why does `users` use Full Load?
+15. Which release does this connector ship in, for the Revision History?
 
 # How AI was used
 
 - **Claude Code** read the live HubSpot, Pipedrive, and ActiveCampaign Source pages for house style, and drafted the skill, validator, tests, README, page edits, and this document.
 - **Separate Claude Code runs** produced the skill outputs in `test-results/`. They are unedited, except that trailing spaces were removed from the responses.
+- **Human review:** the repository owner reviewed the skill and the page, and asked for three rules: flag vague or guessed content, align strictly with the input, and ask about the release stage. The [skill review log](skill-review-log.md) records the request and its effect.
 - **Changes made after checking AI output** include the two sets of fixes in Part 3 and the page edits in the Part 4 pull request.
 - **Facts checked outside the inputs:** every link in `verified-links.txt`, and the missing troubleshooting page.

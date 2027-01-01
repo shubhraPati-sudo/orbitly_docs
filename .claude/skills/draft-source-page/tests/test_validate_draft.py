@@ -33,6 +33,9 @@ WRONG = {
                "By default, Hevo ingests data every 45 minutes.", "The limit is 1,000 requests per minute.",
                "The limit is 70 requests per second.", "Hevo fetches 70 records at a time.",
                "Hevo ingests thirty days of data."],
+    "vague": ["Hevo may skip some records.", "The sync usually takes a few minutes."],
+    "stage": ["Tidewater Desk is in beta.", "This Source is generally available.",
+              "This is an Early Access feature."],
     "behavior": ["Hevo deletes the row from your Destination.", "Hevo flags deleted rows for agents.",
                  "If the limit is exceeded, the Pipeline fails.", "You can use an account on any plan."],
 }
@@ -74,6 +77,12 @@ class DraftTests(unittest.TestCase):
 
 
 class InputTests(unittest.TestCase):
+    def test_release_stage_gap(self):
+        def asked(notes):
+            return any("release stage" in g for g in v.find_gaps(CONFIG, "", notes))
+        self.assertTrue(asked(""))
+        self.assertFalse(asked("The connector is in beta."))
+
     def test_conflicting_frequency_is_withheld(self):
         config = copy.deepcopy(CONFIG)
         config["sync"]["default_frequency_minutes"] = 15

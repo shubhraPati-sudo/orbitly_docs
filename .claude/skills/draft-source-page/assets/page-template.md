@@ -6,10 +6,15 @@ You can use Hevo Pipelines to replicate data from your {{display_name}} account 
 You can authenticate your {{display_name}} account with Hevo using {{auth_methods}}.
 <!-- END IF -->
 
+<!-- IF the inputs give a release stage other than GA. -->
+**Note**: {{display_name}} is available as {{release stage, copied from the inputs}}.
+<!-- END IF -->
+
 ## Prerequisites
 
 - An active {{display_name}} account from which data is to be ingested exists.
 - {{one bullet per plan, role, or credential requirement in the inputs, with the auth method it applies to}}
+- {{any additional prerequisite for the release stage, such as enabling a feature; only if the inputs give it}}
 - You are assigned the [Team Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator), [Team Collaborator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#collaborator), or [Pipeline Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator) role in Hevo to create the Pipeline.
 
 <!-- IF api_key is an auth method AND the notes give the location. -->

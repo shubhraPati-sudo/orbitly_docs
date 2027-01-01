@@ -10,6 +10,8 @@ You can authenticate your Tidewater Desk account with Hevo using an API key.
 - An API key is available to authenticate Hevo on your Tidewater Desk account.
 - You are assigned the [Team Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator), [Team Collaborator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#collaborator), or [Pipeline Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator) role in Hevo to create the Pipeline.
 
+<!-- ENG-QUESTION: Is this connector GA, in beta, or in Early Access? Does it need any additional prerequisites? -->
+
 ## Creating an API Key
 
 **Note**: Any Tidewater Desk user can perform these steps. The API key inherits the permissions of the user who creates it.
@@ -36,6 +38,8 @@ Perform the following steps to configure Tidewater Desk as the Source in your Pi
      <!-- ENG-QUESTION: Can this value be changed after the Pipeline is created? -->
 6. Click **Test & Continue**.
 7. Proceed to configuring the data ingestion and setting up the Destination.
+
+<!-- ENG-QUESTION: Are these standard Hevo steps, page names, and buttons correct for this connector? -->
 
 ## Data Replication
 

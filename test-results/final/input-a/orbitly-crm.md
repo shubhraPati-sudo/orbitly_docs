@@ -7,11 +7,13 @@ You can authenticate your Orbitly CRM account with Hevo using OAuth or an API ke
 ## Prerequisites
 
 - An active Orbitly CRM account from which data is to be ingested exists.
-- If you want to authenticate using an API key, the Enterprise plan is required, and an API key is available.
+- If you want to authenticate using an API key, the Enterprise plan is required.
   <!-- ENG-QUESTION: Is Enterprise an Orbitly CRM plan or a Hevo plan? -->
-  <!-- ENG-QUESTION: Where in Orbitly CRM does a user create an API key, who can create it, and is it shown only once? -->
-  <!-- ENG-QUESTION: Which Orbitly CRM role or permission does a user need to authorize Hevo using OAuth? -->
+- If you want to authenticate using an API key, the key is available.
 - You are assigned the [Team Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator), [Team Collaborator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#collaborator), or [Pipeline Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator) role in Hevo to create the Pipeline.
+
+<!-- ENG-QUESTION: Is this connector GA, in beta, or in Early Access? Does it need any additional prerequisites? -->
+<!-- ENG-QUESTION: Where in Orbitly CRM does a user create or find the API key, and who can do this? -->
 
 ## Configuring Orbitly CRM as a Source
 
@@ -21,16 +23,19 @@ Perform the following steps to configure Orbitly CRM as the Source in your Pipel
 2. Click **+ Create Pipeline** in the [Pipelines List View](https://docs.hevodata.com/pipelines/familiarizing-with-the-pipelines-ui/#pipelines-list-view).
 3. On the **Select Source Type** page, select Orbitly CRM.
 4. On the **Select Destination Type** page, select the type of Destination you want to use.
-5. Authenticate your Orbitly CRM account using one of the following methods:
-   - OAuth: Authorize Hevo to access your Orbitly CRM account with the `crm.objects.read` and `crm.schemas.read` scopes.
-   - API key: Provide the API key for your Orbitly CRM account.
-   <!-- ENG-QUESTION: What are the screens, field labels, and buttons for each authentication method? -->
+5. Authenticate Hevo on your Orbitly CRM account using one of the following methods:
+   - OAuth: Authorize Hevo to access your Orbitly CRM account. The OAuth scopes are `crm.objects.read` and `crm.schemas.read`.
+     <!-- ENG-QUESTION: What are the OAuth screens and buttons, and which Orbitly CRM role or permission does the authorizing user need? -->
+   - API key: Specify your Orbitly CRM API key.
+     <!-- ENG-QUESTION: How does the user select this method, on which page is the key entered, and what is the field label? -->
 6. On the **Configure your Orbitly CRM Source** page, specify the following:
    - **Pipeline Name**: A unique name for the Pipeline.
    - **Historical Sync Duration**: The duration for which you want to ingest existing data from the Source. Default duration: 365 days.
-     <!-- ENG-QUESTION: Which durations can the user select, and can the value be changed after the Pipeline is created? -->
+     <!-- ENG-QUESTION: Which values can the user select, and can the value be changed after the Pipeline is created? -->
 7. Click **Test & Continue**.
 8. Proceed to configuring the data ingestion and setting up the Destination.
+
+<!-- ENG-QUESTION: Are these standard Hevo steps, page names, field names, and buttons correct for this connector? -->
 
 ## Data Replication
 
@@ -38,11 +43,11 @@ Perform the following steps to configure Orbitly CRM as the Source in your Pipel
 | --- | --- |
 | 60 minutes | 30 minutes |
 
-<!-- ENG-QUESTION: Do these frequencies apply to all teams, regardless of when the team was created? What are the maximum frequency and the custom range? -->
+<!-- ENG-QUESTION: Does the default of 60 minutes apply to all teams? The shared Hevo frequency page gives 6 hours for teams created after Release 2.21. -->
 
-- **Historical Data**: The first run of the Pipeline ingests historical data for the selected historical sync duration and loads it to the Destination.
-  <!-- ENG-QUESTION: Does the historical sync duration also limit the Full Load objects, activities and users? -->
-- **Incremental Data**: Once the historical load is complete, Hevo ingests new and updated records for the `contacts` and `deals` objects, using the `updated_at` field.
+- **Historical Data**: Hevo ingests historical data for the configured historical sync duration.
+  <!-- ENG-QUESTION: Does the historical sync duration apply to the Full Load objects, activities and users? -->
+- **Incremental Data**: Hevo ingests new and updated records for the `contacts` and `deals` objects, using the `updated_at` field.
 - **Full Load Data**: Hevo ingests all the data in the `activities` and `users` objects in every run of the Pipeline.
 
 ### Deleted Records
@@ -63,7 +68,7 @@ The following is the list of tables (objects) that are created at the Destinatio
 
 ## Source Considerations
 
-- The API rate limit is 100 requests per minute. When this limit is reached, Hevo backs off and then retries the requests.
+- The API rate limit is 100 requests per minute. When this limit is reached, Hevo backs off and retries.
 
 ## Limitations
 

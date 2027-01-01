@@ -9,6 +9,7 @@ Source documentation for Orbitly CRM, and a Claude Code skill that drafts Hevo S
 | `inputs/` | Connector configurations, engineering notes, and the AI draft under review |
 | `test-results/` | Actual skill output and validator results for each input |
 | `submission/parts-3-and-5.md` | Test report and AI draft review |
+| `submission/skill-review-log.md` | What each human review of the skill changed, and why |
 
 ## Install
 
@@ -33,7 +34,7 @@ To use the skill in another repository, copy the `draft-source-page` folder to t
 
 3. Read the two files in `drafts/<connector>/`:
    - `<connector>.md`: the draft page, with `ENG-QUESTION` comments where a fact is missing.
-   - `questions.md`: the questions to send to engineering.
+   - `questions.md`: the questions to send to engineering, any discrepancies in the inputs, and the statements on the page that need confirmation. It always asks about the release stage (GA, beta, or Early Access) if the inputs do not give one.
 4. Get the answers, and add them to the configuration or the notes. Then edit the page.
 5. Check the page before you publish it:
 
@@ -49,7 +50,7 @@ If the input is not a Source configuration, the skill stops and does not write a
 
 ### What the validator can and cannot do
 
-It checks names, values with their units, object modes, UI labels, links, required sections, and a few known behaviors, such as deletes and rate limits. It **cannot** tell whether a sentence is true, clear, or complete. For example, it does not notice a missing "account admin" requirement. Always review the page against the inputs.
+It checks names, values with their units, object modes, UI labels, links, required sections, and a few known behaviors, such as deletes and rate limits. It also rejects vague words and release stages that the inputs do not state. It **cannot** tell whether a sentence is true, clear, or complete. For example, it does not notice a missing "account admin" requirement. Always review the page against the inputs.
 
 ## Update the skill
 
@@ -66,4 +67,5 @@ After any change:
 1. Run the tests: `python3 -m unittest discover -s .claude/skills/draft-source-page/tests`
 2. If you changed the template, update `examples/tidewater-desk/expected-output.md` to match.
 3. Run the skill on a complete, an incomplete, and a Destination configuration, such as the three in `inputs/`, and read the output.
-4. Open a pull request. Explain which failure the change fixes.
+4. If the change comes from a review, record it in `submission/skill-review-log.md`.
+5. Open a pull request. Explain which failure the change fixes.
