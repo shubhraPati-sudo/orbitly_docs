@@ -13,7 +13,7 @@ This log records each human review of the `draft-source-page` skill: what the re
 
 ### What the reviewer found
 
-During the content review of the Orbitly CRM page, Claude Code moved the open questions out of the page. The publish check then passed, although no question had been answered. The reviewer rejected the result, because it "deviates from the sanity check that blocks a publish", and then asked for a stricter check.
+During the content review of the Orbitly CRM page, Claude Code moved the open questions out of the page. The publish check then passed, although no question had been answered. The reviewer rejected the result because it bypassed the control that prevents premature publication, and then required a stricter check.
 
 The cause: the check only counted `ENG-QUESTION` comments, so removing the comments was enough to pass.
 
@@ -51,11 +51,11 @@ It trusts the questions file. It cannot tell whether a recorded answer is real, 
 
 ### What the reviewer asked for
 
-The reviewer asked for these rules to apply to both the page and the list of questions. Quoted as written:
+The reviewer established three requirements for both the page and the list of questions:
 
-1. > Any vague phrasing, made up information or guesses flag it for confirmation
-2. > Make sure the draft strictly aligns with the input, no deviation, if any discrepancy, flag it.
-3. > Question if this is a GA/beta feature/ Early access feature or if required any specific additional prerequisites
+1. Flag vague phrasing, unsupported information, and assumptions for confirmation.
+2. Align the draft strictly with the inputs, and flag every discrepancy.
+3. Confirm whether the feature is generally available, in beta, or in Early Access, and whether it requires additional prerequisites.
 
 ### What changed in the skill
 
@@ -84,6 +84,28 @@ The updated skill was run again on Inputs A, A with notes, B, and C. Compare the
 | Interpretations | Not listed | 11 entries under "Statements to confirm" | 1 |
 
 The result for Input C did not change: the skill rejects it. Input B had 15 questions in that run, including separate ones for the removed `activities` and `users` objects.
+
+### What changed on the Orbitly CRM page
+
+The page was drafted again from the new output, and then edited. Changes from the page that was first submitted:
+
+| Section | First submitted | Now | Request |
+| --- | --- | --- | --- |
+| Whole page | Open questions were tracked only outside the page. | Eight hidden `ENG-QUESTION` comments mark each point that needs confirmation. Readers do not see them, and they make the publish check fail until they are resolved. | 1 |
+| Prerequisites | No mention of a release stage | Flagged for confirmation: GA, beta, or Early Access, and any additional prerequisites | 3 |
+| Prerequisites | The Enterprise plan was stated as a fact. | Still stated, and flagged: whose plan it is, and whether OAuth needs one | 1 |
+| Configuration steps | Standard steps, not flagged on the page | Flagged for confirmation | 1 |
+| API key steps | Advice to save the key "in a secure location like any other password" | "Copy the API key, and save it." The advice is not in the inputs. | 2 |
+| Step 5, OAuth | "Log in to Orbitly CRM ... Hevo uses the ... scopes" | No login step, because the input does not describe one. "The OAuth scopes are ..." | 2 |
+| Historical Data | "The first run of the Pipeline ingests historical data ..., and loads it to the Destination" | "Hevo ingests historical data for the duration that you specify ..." | 2 |
+| Incremental Data | "Once the historical load is complete ..." | Removed. The input does not give this order. | 2 |
+| Full Load Data | "in full in every run of the Pipeline" | "using Full Load", as in the input | 2 |
+| Source Considerations | "Hevo waits and then retries the requests" | "Hevo backs off and retries" | 2 |
+| Revision History | A publication date | `TBC`, because the page cannot be published until the questions are answered | 1 |
+
+These edits to the new draft came from the first version, because the inputs support them: requirements grouped by authentication method, the show-once warning before the API key steps, and the reason for `activities` using Full Load under Source Considerations.
+
+This table records the page at the end of this review. A later [content review](content-review-log.md) kept the eight comments, added four, and set the date.
 
 ### What is still a manual check
 

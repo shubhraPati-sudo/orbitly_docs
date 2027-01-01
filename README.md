@@ -10,6 +10,9 @@ Source documentation for Orbitly CRM, and a Claude Code skill that drafts Hevo S
 | `test-results/` | Actual skill output and validator results for each input |
 | `submission/parts-3-and-5.md` | Test report and AI draft review |
 | `submission/skill-review-log.md` | What each human review of the skill changed, and why |
+| `submission/review-history.md` | **Start here for the review record:** every review and iteration in one place |
+| `submission/content-review-log.md` | What the content review changed on the Orbitly CRM page |
+| `submission/open-questions.md` | Questions that engineering must answer before the page is merged |
 
 ## Install
 

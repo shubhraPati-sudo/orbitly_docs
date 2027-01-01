@@ -8,3 +8,9 @@ https://docs.hevodata.com/data-ingestion/ingestion-and-loading-frequency/#ingest
 https://docs.hevodata.com/data-ingestion/types-of-data-synchronization/#historical-data
 https://docs.hevodata.com/data-ingestion/types-of-data-synchronization/#incremental-data
 https://docs.hevodata.com/destinations/
+# Added on 2027-01-01 for the Orbitly CRM content review.
+https://docs.hevodata.com/data-ingestion/best-practices-to-avoid-reaching-rate-limits-for-saas-sources/
+https://docs.hevodata.com/data-ingestion/ingestion-modes-and-query-modes/query-modes-for-ingesting-data/#full-load
+https://docs.hevodata.com/getting-started/connection-options/reauthorizing-oauth-account/#source-account-reauthorization
+https://docs.hevodata.com/introduction/support/
+https://docs.hevodata.com/pipelines/working-with-pipelines/scheduling-a-pipeline/#changing-the-default-ingestion-frequency
