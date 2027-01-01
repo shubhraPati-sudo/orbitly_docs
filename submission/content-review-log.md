@@ -17,7 +17,7 @@ Comments are quoted as the reviewer wrote them.
 | # | Review comment | What changed |
 | --- | --- | --- |
 | 1 | "Maintain a formal, professional, and positive tone throughout the documentation." | Rewrote the introduction and prerequisites as direct statements. Deletion is now described by what Hevo does ("retains the corresponding row") instead of what it does not do. |
-| 2 | "Ensure that all instructions and explanations are specific, actionable, and free of ambiguity or unresolved placeholders." | Removed eight hidden question comments and the `TBC` date. The questions are now tracked in [open questions](open-questions.md). Prerequisites start with an instruction. Step 8 now says what to do, instead of "Proceed to configuring ...". The Data Model explains what a hyphen means. |
+| 2 | "Ensure that all instructions and explanations are specific, actionable, and free of ambiguity or unresolved placeholders." | Removed the visible `TBC` placeholder. Open questions stay in the page as hidden comments, which readers do not see: see "Follow-up decision". Prerequisites start with an instruction. Step 8 now says what to do, instead of "Proceed to configuring ...". The Data Model explains what a hyphen means. |
 | 3 | "Replace vague references such as *this*, *that*, and *it* with precise terminology to maintain contextual clarity." | Replaced every "this" and "it" that stood in for a noun. For example, "When this limit is reached" is now "When the rate limit is reached". "That" remains only where it joins a clause, as in "the duration that you specify". |
 | 4 | "Optimise content for search engine discoverability through the natural inclusion of relevant keywords." | Added a page title and description as metadata. Used the terms that readers search for, such as "Orbitly CRM API key", "historical data", and "API rate limit", in FAQ headings and text. |
 | 5 | "Ensure that all internal links and external backlinks are relevant, accurate, functional, and appropriately placed." | Added links to eight more Hevo pages or sections, and links between sections of the page. Every link and anchor was opened and works. There are no external links: see "Decisions". |
@@ -29,12 +29,14 @@ Comments are quoted as the reviewer wrote them.
 
 | Measure | Before | After |
 | --- | --- | --- |
-| Unresolved placeholders in the page | 9 | 0 |
+| Placeholders that readers can see | 1 | 0 |
+| Hidden questions for engineering | 8 | 12 |
 | "This" or "it" used in place of a noun | 3 | 0 |
 | FAQs | 0 | 13 |
 | Different Hevo pages or sections linked | 4 | 12 |
 | Broken links or anchors | 0 | 0 |
-| Publish check | Fail | Pass |
+| Draft check | Pass | Pass |
+| Publish check | Fail, as intended | Fail, as intended |
 
 These counts show that the comments were applied. They do not measure how well the page works for readers or search engines.
 
@@ -50,7 +52,12 @@ These counts show that the comments were applied. They do not measure how well t
 ## Decisions
 
 - **No external links.** The assignment allows links to docs.hevodata.com only. Orbitly CRM is also fictional, so it has no site to link to.
-- **Open questions moved, not closed.** Removing the comments makes the page clean to read, but engineering has not answered the questions. As a result, the publish check no longer stops the page from being merged. The pull request and the [open questions](open-questions.md) file now carry that warning.
 - **A guess was removed.** A draft FAQ answer said that users do not need to restart the Pipeline at the rate limit. No input supports it.
-- **One FAQ uses Hevo's shared documentation.** The answer about reauthorizing OAuth is not in the Orbitly CRM inputs. It and three interpretations are listed for confirmation in the open questions file.
+- **One FAQ uses Hevo's shared documentation.** The answer about reauthorizing OAuth is not in the Orbitly CRM inputs. That answer and three interpretations are flagged for confirmation in the page.
 - **Style differs slightly from live Hevo pages.** Live Source pages that were read have no FAQs, and they use some of the phrases that this review replaced.
+
+## Follow-up decision: keep the publish check effective
+
+- **What happened:** the first version of this revision moved the eight open questions out of the page to clear the placeholders. The publish check then passed, although engineering had not answered any of them.
+- **Reviewer's decision:** shubhraPati-sudo rejected the change, because it "deviates from the sanity check that blocks a publish", and asked to keep the open questions.
+- **Result:** the eight questions are back in the page. The four FAQ statements that need confirmation are now flagged in the same way. The publish check fails until all 12 are resolved.

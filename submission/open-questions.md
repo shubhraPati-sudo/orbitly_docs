@@ -1,6 +1,6 @@
 # Open questions: Orbitly CRM page
 
-These points were hidden `ENG-QUESTION` comments in the page. They were moved here in the [content review](content-review-log.md), so that the page has no unresolved placeholders. **They are still open. Get the answers before you merge the page.**
+This file summarizes the questions that engineering must answer. **Each one is also a hidden `ENG-QUESTION` comment in the page, so the publish check fails until all of them are resolved.** When a question is answered, update the page, and remove both the comment and the entry here.
 
 | # | Question for engineering | Section affected | What the page says now |
 | --- | --- | --- | --- |
@@ -14,6 +14,8 @@ These points were hidden `ENG-QUESTION` comments in the page. They were moved he
 | 8 | Is "Enterprise" an Orbitly plan? Does OAuth need a plan? | Prerequisites, FAQs | Calls it the Orbitly CRM Enterprise plan, and gives no plan for OAuth |
 
 ## Statements in the FAQs to confirm
+
+Each statement has a comment in the page.
 
 | Statement | Why it needs confirmation |
 | --- | --- |

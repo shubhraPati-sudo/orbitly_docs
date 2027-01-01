@@ -19,6 +19,9 @@ Ensure that the following requirements are met before you configure Orbitly CRM 
   - **API key**: Your Orbitly CRM account is on the Enterprise plan, and an Orbitly account admin has [created an API key](#creating-an-api-key).
 - You are assigned the [Team Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator), [Team Collaborator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#collaborator), or [Pipeline Administrator](https://docs.hevodata.com/getting-started/creating-your-hevo-account/roles-workspace/#administrator) role in Hevo to create the Pipeline.
 
+<!-- ENG-QUESTION: Is this connector GA, in beta, or in Early Access? Does it need any additional prerequisites? -->
+<!-- ENG-QUESTION: Is "Enterprise" (auth.api_key.requires_plan) an Orbitly plan? Does OAuth have a plan requirement? -->
+
 ## Creating an API Key
 
 Create an API key only if you want to use API key authentication. If you want to use OAuth, proceed to [Configuring Orbitly CRM as a Source](#configuring-orbitly-crm-as-a-source).
@@ -43,11 +46,15 @@ Perform the following steps to configure Orbitly CRM as the Source in your Pipel
 5. Authenticate your Orbitly CRM account using one of the following methods:
    - **OAuth**: As an Orbitly account admin, authorize Hevo to access your Orbitly CRM account. The OAuth scopes are `crm.objects.read` and `crm.schemas.read`.
    - **API key**: Specify the API key that the Orbitly account admin created.
+   <!-- ENG-QUESTION: What are the page names, field labels, and buttons for selecting and completing each authentication method? -->
 6. On the **Configure your Orbitly CRM Source** page, specify the following:
    - **Pipeline Name**: Enter a unique name for the Pipeline.
    - **Historical Sync Duration**: Specify the duration for which you want to ingest historical data from Orbitly CRM. The default duration is 365 days.
+     <!-- ENG-QUESTION: Which values can the user select? Can the value be changed after the Pipeline is created? -->
 7. Click **Test & Continue**.
 8. Configure the data ingestion settings, and set up the Destination.
+
+<!-- ENG-QUESTION: Are these standard Hevo steps, page names, and buttons correct for this connector? -->
 
 ## Data Replication
 
@@ -57,15 +64,20 @@ The following table lists the ingestion frequencies for the Orbitly CRM Source:
 | --- | --- |
 | 60 minutes | 30 minutes |
 
+<!-- ENG-QUESTION: Does the 60-minute default apply to all teams? The shared Hevo frequency page gives 6 hours for teams created after Release 2.21. What are the maximum frequency and the custom range? -->
+
 Hevo replicates Orbitly CRM data in the following ways:
 
 - **Historical Data**: Hevo ingests [historical data](https://docs.hevodata.com/data-ingestion/types-of-data-synchronization/#historical-data) for the historical sync duration that you specify while configuring the Source.
+  <!-- ENG-QUESTION: Does the historical sync duration also apply to the Full Load objects, activities and users? -->
 - **Incremental Data**: Hevo ingests [new and updated records](https://docs.hevodata.com/data-ingestion/types-of-data-synchronization/#incremental-data) for the `contacts` and `deals` objects. Hevo uses the `updated_at` field to identify new and updated records.
 - **Full Load Data**: Hevo replicates the `activities` and `users` objects using [Full Load](https://docs.hevodata.com/data-ingestion/ingestion-modes-and-query-modes/query-modes-for-ingesting-data/#full-load).
 
 ### Deleted Records
 
 When a record is deleted from the `contacts` or `deals` object in Orbitly CRM, Hevo retains the corresponding row in the Destination and flags the row as deleted.
+
+<!-- ENG-QUESTION: What is the final name of the column that flags deleted rows? -->
 
 ## Data Model
 
@@ -99,13 +111,19 @@ You can use OAuth or an API key. API key authentication requires the Orbitly CRM
 
 API key creation is restricted to Orbitly account admins. Ask an Orbitly account admin to complete the steps in [Creating an API Key](#creating-an-api-key). Also confirm that your Orbitly CRM account is on the Enterprise plan, because API key authentication requires the Enterprise plan.
 
+<!-- ENG-QUESTION: Can an admin on another plan create an API key? The configuration says only that API key authentication requires the Enterprise plan. -->
+
 #### What should I do if I did not save the Orbitly CRM API key?
 
 Orbitly CRM shows an API key only once, so you cannot view the same API key again. Ask an Orbitly account admin to create another API key, and use the new API key to configure the Source.
 
+<!-- ENG-QUESTION: Is creating another API key the correct recovery? The notes say only that the key is shown once. -->
+
 #### What should I do if the access of the admin who authorized Hevo changes?
 
 If you use OAuth, reauthorize the Orbitly CRM account in Hevo. For the steps, read [Source Account Reauthorization](https://docs.hevodata.com/getting-started/connection-options/reauthorizing-oauth-account/#source-account-reauthorization).
+
+<!-- ENG-QUESTION: Does the standard OAuth reauthorization process apply to this connector? The answer comes from a shared Hevo page, not from the inputs. -->
 
 ### Data Replication and Sync Frequency
 
@@ -134,6 +152,8 @@ Hevo uses the `updated_at` field to ingest `contacts` and `deals` incrementally.
 #### Why do deleted contacts and deals still appear in the Destination?
 
 Hevo retains deleted contacts and deals in the Destination, and flags the corresponding rows as deleted. The presence of flagged rows is expected and does not indicate a replication error.
+
+<!-- ENG-QUESTION: Is this interpretation of soft_delete_flag correct? -->
 
 #### Why are deleted activities and users not flagged in the Destination?
 
