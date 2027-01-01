@@ -35,6 +35,15 @@ COMMON_OBJECTS = ("companies", "tickets", "leads", "opportunities", "campaigns",
                   "invoices", "conversations", "organizations")
 
 
+# Words that hide a missing fact. The writer must find the fact or ask for it.
+VAGUE = (r"\b(may|might|maybe|perhaps|possibly|probably|likely|usually|typically|generally|normally|"
+         r"often|sometimes|approximately|roughly|various|several|some|certain|a few|etc|and so on|"
+         r"as needed|if needed|if necessary|as appropriate|soon|shortly|periodically|regularly)\b")
+STAGES = {"GA": r"\bGA\b|\bgenerally available\b|\bgeneral availability\b",
+          "beta": r"\bbeta\b",
+          "Early Access": r"\bearly[ _-]access\b"}
+
+
 class InputError(Exception):
     """The configuration cannot produce a Source page."""
 
@@ -58,7 +67,7 @@ def load_config(path):
     return config
 
 
-def find_gaps(config, raw):
+def find_gaps(config, raw, notes=""):
     """Return (message, ...) for everything that engineering must confirm."""
     gaps = []
     auth = config.get("auth") or {}
@@ -84,6 +93,10 @@ def find_gaps(config, raw):
     for name in (config.get("deletes") or {}).get("supported_objects") or []:
         if name not in names:
             gaps.append(f"deletes.supported_objects lists '{name}', which is not in objects.")
+    stated = re.sub(r"(?m)#.*$", "", raw) + "\n" + notes
+    if not any(re.search(p, stated, re.I) for p in STAGES.values()):
+        gaps.append("The release stage is not stated. Ask whether the connector is GA, beta, or "
+                    "Early Access, and whether it needs additional prerequisites.")
     if frequency_conflict(config):
         sync = config["sync"]
         gaps.append(f"sync.default_frequency_minutes ({sync['default_frequency_minutes']}) is lower "
@@ -207,7 +220,7 @@ class Checker:
     def run(self, publish=False):
         for check in (self.sections, self.links, self.object_table, self.object_prose,
                       self.identifiers, self.labels, self.numbers, self.absent_settings,
-                      self.behaviors, self.duplicates, self.leftovers):
+                      self.behaviors, self.vague, self.stage, self.duplicates, self.leftovers):
             check()
         if publish:
             self.publishable()
@@ -408,6 +421,17 @@ class Checker:
         if plan and not has_word(plan, section(self.text, "Prerequisites")):
             self.error("settings", f"Prerequisites does not mention the {plan} plan (auth.api_key.requires_plan).")
 
+    def vague(self):
+        for sentence in sentences(self.body):
+            for word in re.findall(VAGUE, sentence, re.I):
+                self.error("vague", f"'{word}' is vague. State the fact, or ask for it: \"{sentence}\"")
+
+    def stage(self):
+        source = " ".join(self.tokens) + " " + self.notes
+        for name, pattern in STAGES.items():
+            if re.search(pattern, self.body, re.I) and not re.search(pattern, source, re.I):
+                self.error("stage", f"The inputs do not say that the release stage is {name}.")
+
     def duplicates(self):
         seen = set()
         for sentence in sentences(self.body):
@@ -453,7 +477,7 @@ def main():
         print(f"INPUT REJECTED: {err}")
         return 2
 
-    gaps = find_gaps(config, Path(args.config).read_text(encoding="utf-8"))
+    gaps = find_gaps(config, Path(args.config).read_text(encoding="utf-8"), notes)
     for gap in gaps:
         print(f"GAP    {gap}")
     changes = compare(baseline, config) if baseline else []
