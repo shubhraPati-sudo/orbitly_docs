@@ -55,7 +55,7 @@ Write `<output>/<connector-with-hyphens>.md` from the template.
 - The standard Hevo UI steps come from the template, not from the input. Put one `ENG-QUESTION` comment in the configuration section that asks engineering to confirm them for this connector.
 - Treat a commented-out setting as absent, and ask about it.
 - If a value is missing or contradictory, leave out the sentence. If a table cell needs the value, write `TBC`.
-- Put `<!-- ENG-QUESTION: ... -->` on its own line where the missing fact belongs.
+- Put `<!-- ENG-QUESTION Q1: ... -->` on its own line where the missing fact belongs. Use the ID that the question has in `questions.md`.
 - Keep required sections even when they are empty of facts: add an `ENG-QUESTION` comment.
 - Do not publish anything the notes call undecided, and do not suggest a likely value.
 - Leave out internal details that a reader does not act on, such as an HTTP header name.
@@ -74,18 +74,19 @@ Read the draft one sentence at a time, and find the setting or note that support
 Write `<output>/questions.md` with these sections:
 
 - **Questions**: a numbered list, most serious first. Always include the release stage and additional prerequisites, unless the inputs answer both.
+- **Status**: a table with one row for each question, in the same order, with exactly these columns: `| ID | Question | Blocks publishing | Status | Answer and source |`. IDs are `Q1`, `Q2`, and so on. Status is `Open`, and the answer is `-`. Use a short form of the question.
 - **Discrepancies**: every conflict within the inputs, or between the inputs and standard Hevo text, with both versions quoted. Write "None found" if there are none.
 - **Statements to confirm**: every statement on the page that comes from the template or is your interpretation of a setting, with the reason.
 
 Keep the questions themselves precise. For each question, give the gap or conflict, where it is in the input, how it affects the page, and **Blocks publishing: Yes** or **No**.
 
-A question blocks publishing if the page could be wrong, or a reader could not finish the setup, without the answer. Every blocking question must have an `ENG-QUESTION` comment in the page, so that `--publish` fails until it is resolved. Questions about removed objects or settings always block publishing.
+A question blocks publishing if the page could be wrong, or a reader could not finish the setup, without the answer. Every blocking question must have an `ENG-QUESTION` comment with its ID in the page. Questions about removed objects or settings always block publishing.
 
 ### 6. Validate
 
 Run:
 
-    python3 scripts/validate_draft.py --config <config> [--notes <notes>] --draft <page>
+    python3 scripts/validate_draft.py --config <config> [--notes <notes>] --draft <page> --questions <output>/questions.md
 
 Fix every `ERROR` in the draft, and run it again until it passes. Never change the inputs or the script to make a draft pass. If you think an error is a false positive, tell the writer.
 
@@ -93,4 +94,12 @@ Fix every `ERROR` in the draft, and run it again until it passes. Never change t
 
 Give the writer the file paths, the final validator output, the questions, the discrepancies, and the statements to confirm. Say that the page is a draft: the script cannot judge whether a sentence is true, clear, or useful.
 
-Before publishing, the writer runs the same command with `--publish`, which also rejects `ENG-QUESTION` comments and `TBC` cells.
+## Publishing
+
+Before publishing, the writer runs the same command with `--publish`. The check passes only if:
+
+- Every blocking question has the status `Answered`, with the answer and its source.
+- No `ENG-QUESTION` comment or `TBC` value is left in the page.
+- The configuration and the notes have no gaps.
+
+Never remove a comment, delete a question, or mark a question `Answered` to make the check pass. Only an answer from engineering closes a question: record the answer and its source, add the fact to the configuration or the notes, and update the page.

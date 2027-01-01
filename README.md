@@ -35,22 +35,25 @@ To use the skill in another repository, copy the `draft-source-page` folder to t
 3. Read the two files in `drafts/<connector>/`:
    - `<connector>.md`: the draft page, with `ENG-QUESTION` comments where a fact is missing.
    - `questions.md`: the questions to send to engineering, any discrepancies in the inputs, and the statements on the page that need confirmation. It always asks about the release stage (GA, beta, or Early Access) if the inputs do not give one.
-4. Get the answers, and add them to the configuration or the notes. Then edit the page.
+4. Get the answers from engineering. For each one, add the fact to the configuration or the notes, and update the page. In the Status table of `questions.md`, set the question to `Answered`, and give the answer and its source. Then remove the question's comment from the page.
 5. Check the page before you publish it:
 
    ```
    python3 .claude/skills/draft-source-page/scripts/validate_draft.py \
      --config inputs/orbitly_crm.yaml --notes inputs/orbitly_ticket_notes.md \
-     --draft docs/sources/orbitly-crm.md --publish
+     --draft drafts/orbitly_crm/orbitly-crm.md \
+     --questions drafts/orbitly_crm/questions.md --publish
    ```
 
-6. Move the page to `docs/sources/`, and open a pull request. `drafts/` is not committed.
+   The check fails if a blocking question is open, an open question has lost its comment, or the inputs still have gaps. Removing a comment does not make it pass.
+
+6. Move the page to `docs/sources/`, keep the questions file with it in the pull request, and open the pull request. `drafts/` is not committed.
 
 If the input is not a Source configuration, the skill stops and does not write a page.
 
 ### What the validator can and cannot do
 
-It checks names, values with their units, object modes, UI labels, links, required sections, and a few known behaviors, such as deletes and rate limits. It also rejects vague words and release stages that the inputs do not state. It **cannot** tell whether a sentence is true, clear, or complete. For example, it does not notice a missing "account admin" requirement. Always review the page against the inputs.
+It checks names, values with their units, object modes, UI labels, links, required sections, and a few known behaviors, such as deletes and rate limits. It also rejects vague words and release stages that the inputs do not state. It **cannot** tell whether a sentence is true, clear, or complete. For example, it does not notice a missing "account admin" requirement. It also trusts the questions file: it cannot tell whether a recorded answer is real, or whether someone deleted both a question and its comment. Review changes to that file in the pull request, and always review the page against the inputs.
 
 ## Update the skill
 
