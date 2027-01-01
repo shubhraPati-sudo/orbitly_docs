@@ -67,6 +67,8 @@ The page was drafted again from the new output, and then edited. Changes from th
 
 These edits to the new draft came from the first version, because the inputs support them: requirements grouped by authentication method, the show-once warning before the API key steps, and the reason for `activities` using Full Load under Source Considerations.
 
+This table records the page at the end of this review. A later [content review](content-review-log.md) moved the eight comments to [open questions](open-questions.md), and set the date.
+
 ### What is still a manual check
 
 The `vague` check finds a fixed list of words. It cannot recognize a confident guess. Step 4 of the skill and a human review cover that.
