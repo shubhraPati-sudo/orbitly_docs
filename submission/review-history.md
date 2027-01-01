@@ -14,9 +14,10 @@ This page summarizes how the skill and the page changed through review. Quotes a
 | --- | --- | --- |
 | 0 | Gave the assignment brief and inputs | First version of the skill, test results, and page |
 | 1 | Set three drafting rules | Skill updated and run again; page redrafted |
-| 2 | Set eight content quality criteria | Page rewritten, with 13 FAQs |
+| 2 | Set eight content quality criteria | Page rewritten, with FAQs added |
 | 3 | Rejected a change that defeated the publish check | Open questions restored in the page |
 | 4 | Asked for a stricter check | A page can no longer pass because its question comments were removed |
+| 5 | Checked the work against the assignment brief, and asked for two gaps to be fixed | Actual outputs added to the Parts 3 and 5 document; unsupported FAQ text removed |
 
 ## Iteration 1: Drafting rules for the skill
 
@@ -68,8 +69,21 @@ This page summarizes how the skill and the page changed through review. Quotes a
 
 **Commit:** [`18fcc5d`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/18fcc5dd8e4dac7a7b7f0074fe3aa8f1b3a5052c). **Details:** [skill review log](skill-review-log.md), Review 2.
 
+## Iteration 5: Check against the brief
+
+**The reviewer asked:**
+
+> Does our process strictly aligns with whatever they want
+
+**What the check found, and what changed:**
+
+- The Parts 3 and 5 document only linked to the actual outputs. It now shows the output and the validator result for Inputs A, B, and C.
+- Four FAQ statements went beyond the inputs. They were removed or replaced with what the ticket says. Their questions stay on record.
+
+**Details:** [Parts 3 and 5](parts-3-and-5.md) and [content review log](content-review-log.md), "Final check against the assignment brief".
+
 ## Current status
 
 - **Draft check:** passes.
-- **Publish check:** fails, as intended. Engineering has not answered the 12 [open questions](open-questions.md).
+- **Publish check:** fails, as intended. Engineering has not answered the eight blocking [open questions](open-questions.md).
 - **Not checked:** the drafting rules are checked only in part by the script, and the eight content criteria are not part of the skill. Both rely on a human review.

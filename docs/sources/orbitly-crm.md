@@ -109,21 +109,11 @@ You can use OAuth or an API key. API key authentication requires the Orbitly CRM
 
 #### Why am I unable to create an Orbitly CRM API key?
 
-API key creation is restricted to Orbitly account admins. Ask an Orbitly account admin to complete the steps in [Creating an API Key](#creating-an-api-key). Also confirm that your Orbitly CRM account is on the Enterprise plan, because API key authentication requires the Enterprise plan.
+API key creation is restricted to Orbitly account admins. Ask an Orbitly account admin to complete the steps in [Creating an API Key](#creating-an-api-key).
 
-<!-- ENG-QUESTION Q12: Can an admin on another plan create an API key? The configuration says only that API key authentication requires the Enterprise plan. -->
+#### Can I view the Orbitly CRM API key again after creating the key?
 
-#### What should I do if I did not save the Orbitly CRM API key?
-
-Orbitly CRM shows an API key only once, so you cannot view the same API key again. Ask an Orbitly account admin to create another API key, and use the new API key to configure the Source.
-
-<!-- ENG-QUESTION Q9: Is creating another API key the correct recovery? The notes say only that the key is shown once. -->
-
-#### What should I do if the access of the admin who authorized Hevo changes?
-
-If you use OAuth, reauthorize the Orbitly CRM account in Hevo. For the steps, read [Source Account Reauthorization](https://docs.hevodata.com/getting-started/connection-options/reauthorizing-oauth-account/#source-account-reauthorization).
-
-<!-- ENG-QUESTION Q10: Does the standard OAuth reauthorization process apply to this connector? The answer comes from a shared Hevo page, not from the inputs. -->
+Orbitly CRM shows the API key only once, at the time of creation. Copy and save the API key during creation.
 
 ### Data Replication and Sync Frequency
 
@@ -151,9 +141,7 @@ Hevo uses the `updated_at` field to ingest `contacts` and `deals` incrementally.
 
 #### Why do deleted contacts and deals still appear in the Destination?
 
-Hevo retains deleted contacts and deals in the Destination, and flags the corresponding rows as deleted. The presence of flagged rows is expected and does not indicate a replication error.
-
-<!-- ENG-QUESTION Q11: Is this interpretation of soft_delete_flag correct? -->
+Hevo retains deleted contacts and deals in the Destination, and flags the corresponding rows as deleted.
 
 #### Why are deleted activities and users not flagged in the Destination?
 
