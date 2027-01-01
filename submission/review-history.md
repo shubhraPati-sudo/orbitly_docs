@@ -18,6 +18,7 @@ This page summarizes how the skill and the page changed through review. Quotes a
 | 3 | Rejected a change that defeated the publish check | Open questions restored in the page |
 | 4 | Asked for a stricter check | A page can no longer pass because its question comments were removed |
 | 5 | Checked the work against the assignment brief, and asked for two gaps to be fixed | Actual outputs added to the Parts 3 and 5 document; unsupported FAQ text removed |
+| 6 | Asked for SEO keywords to improve searchability | 25 keywords added to the page metadata |
 
 ## Iteration 1: Drafting rules for the skill
 
@@ -81,6 +82,16 @@ This page summarizes how the skill and the page changed through review. Quotes a
 - Four FAQ statements went beyond the inputs. They were removed or replaced with what the ticket says. Their questions stay on record.
 
 **Details:** [Parts 3 and 5](parts-3-and-5.md) and [content review log](content-review-log.md), "Final check against the assignment brief".
+
+## Iteration 6: SEO keywords
+
+**The reviewer asked for** a keywords section after the page description, "with all seo keywords to increase searchability".
+
+**What changed:** the page metadata now has 25 keywords, such as "Orbitly CRM connector", "Orbitly CRM API key", and "Orbitly CRM data replication". Each keyword matches a topic that the page covers.
+
+**Limit:** Google does not use keyword metadata for ranking. The list can help the search on a documentation site, if that search reads it. The page title, description, headings, and FAQs also contain the main search terms.
+
+**Commit:** [`a4dd3a3`](https://github.com/shubhraPati-sudo/orbitly_docs/commit/a4dd3a3f7cc00377df619bdefe68a2cd9e86e14e). **Details:** [content review log](content-review-log.md), comment 4.
 
 ## Current status
 
