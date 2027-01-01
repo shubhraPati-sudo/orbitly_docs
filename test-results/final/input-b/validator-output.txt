@@ -1,4 +1,4 @@
-$ validate_draft.py --config inputs/orbitly_crm_revised.yaml --baseline inputs/orbitly_crm.yaml --draft test-results/final/input-b/orbitly-crm.md
+$ validate_draft.py --config inputs/orbitly_crm_revised.yaml --baseline inputs/orbitly_crm.yaml --draft test-results/final/input-b/orbitly-crm.md --questions test-results/final/input-b/questions.md
 GAP    auth.methods lists 'api_key', but there is no auth.api_key block.
 GAP    objects.contacts is incremental but has no cursor_field.
 GAP    objects.deals has no primary_key.
@@ -28,7 +28,7 @@ REMOVED  historical_sync.configurable (was True)
 PASS (draft mode): 0 error(s), 8 input gap(s).
 exit code: 0
 
-$ validate_draft.py --config inputs/orbitly_crm_revised.yaml --baseline inputs/orbitly_crm.yaml --draft test-results/final/input-b/orbitly-crm.md --publish
+$ validate_draft.py --config inputs/orbitly_crm_revised.yaml --baseline inputs/orbitly_crm.yaml --draft test-results/final/input-b/orbitly-crm.md --questions test-results/final/input-b/questions.md --publish
 GAP    auth.methods lists 'api_key', but there is no auth.api_key block.
 GAP    objects.contacts is incremental but has no cursor_field.
 GAP    objects.deals has no primary_key.
@@ -55,8 +55,10 @@ REMOVED  rate_limit.on_limit (was backoff_and_retry)
 CHANGED  sync.default_frequency_minutes: 60 -> 15
 REMOVED  historical_sync.default_days (was 365)
 REMOVED  historical_sync.configurable (was True)
-ERROR  [publish] 16 ENG-QUESTION comment(s) are still open.
+ERROR  [publish] Blocking questions are still open: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14.
+ERROR  [publish] 8 input gap(s) are unresolved. Add the facts to the configuration or the notes.
+ERROR  [publish] 18 ENG-QUESTION comment(s) are still open.
 ERROR  [publish] The page still has TBC values.
-FAIL (publish mode): 2 error(s), 8 input gap(s).
+FAIL (publish mode): 4 error(s), 8 input gap(s).
 exit code: 1
 

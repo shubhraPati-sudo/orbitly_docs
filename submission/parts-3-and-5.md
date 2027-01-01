@@ -13,14 +13,16 @@ Each run used headless Claude Code (`claude -p "/draft-source-page <config>"`) i
 
 | Input | What the skill did | Draft check | Publish check | Actual output |
 | --- | --- | --- | --- | --- |
-| A | Drafted a full page. Raised the missing API key steps and admin roles as questions. | PASS, 1 gap | FAIL: 10 open questions, `TBC` date | [Folder](../test-results/final/input-a/) |
-| A with notes (E) | Drafted a full page with API key steps. Did not name the undecided flag column. | PASS, 1 gap | FAIL: 8 open questions, `TBC` date | [Folder](../test-results/final/input-a-with-notes/) |
-| B | Drafted a partial page. Published neither conflicting frequency, and used `TBC` for missing keys. | PASS, 8 gaps | FAIL: 16 open comments, `TBC` cells | [Folder](../test-results/final/input-b/) |
+| A | Drafted a full page. Raised the missing API key steps and admin roles as questions. | PASS, 1 gap | FAIL: 11 open comments, `TBC` date | [Folder](../test-results/final/input-a/) |
+| A with notes (E) | Drafted a full page with API key steps. Did not name the undecided flag column. | PASS, 1 gap | FAIL: 9 open comments, `TBC` date | [Folder](../test-results/final/input-a-with-notes/) |
+| B | Drafted a partial page. Published neither conflicting frequency, and used `TBC` for missing keys. | PASS, 8 gaps | FAIL: 18 open comments, `TBC` cells | [Folder](../test-results/final/input-b/) |
 | C | Stopped, and wrote no page, because the input is a Destination. | Input rejected (exit code 2) | Not applicable | [Folder](../test-results/final/input-c/) |
 
 Each folder has Claude's response, the validator output, and, except for Input C, the draft page and the questions.
 
 One gap is common to all three drafts: the configuration does not state a release stage.
+
+The publish check also fails on unanswered questions and input gaps.
 
 The publish failures are intended. A draft can pass only the draft check while engineering questions are open.
 
@@ -127,6 +129,6 @@ The complete correction is the Orbitly CRM page in the Part 4 pull request.
 
 - **Claude Code** read the live HubSpot, Pipedrive, and ActiveCampaign Source pages for house style, and drafted the skill, validator, tests, README, page edits, and this document.
 - **Separate Claude Code runs** produced the skill outputs in `test-results/`. They are unedited, except that trailing spaces were removed from the responses.
-- **Human review:** the repository owner reviewed the skill and the page, and asked for three rules: flag vague or guessed content, align strictly with the input, and ask about the release stage. The [skill review log](skill-review-log.md) records the request and its effect.
+- **Human review:** the repository owner reviewed the skill and the page, asked for three drafting rules, and then for a stricter publish check. The [skill review log](skill-review-log.md) records each request and its effect.
 - **Changes made after checking AI output** include the two sets of fixes in Part 3 and the page edits in the Part 4 pull request.
 - **Facts checked outside the inputs:** every link in `verified-links.txt`, and the missing troubleshooting page.
